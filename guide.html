@@ -196,10 +196,19 @@ body{
 .print-btn{
   position:fixed;right:20px;bottom:22px;width:44px;height:44px;border-radius:50%;
   background:var(--red);color:#fff;display:grid;place-items:center;
-  font-size:17px;cursor:pointer;border:none;
+  font-size:19px;line-height:1;cursor:pointer;border:none;
   box-shadow:0 10px 26px -12px rgba(168,68,58,.8);z-index:50;
 }
 .print-btn:hover{background:var(--red-d)}
+/* 按钮旁的常驻小标签，说明它是什么 */
+.print-tip{
+  position:fixed;right:70px;bottom:32px;z-index:49;
+  font-size:11px;font-weight:700;letter-spacing:.06em;
+  color:var(--mute);background:rgba(246,241,231,.94);
+  padding:4px 9px;border-radius:100px;pointer-events:none;
+  box-shadow:0 6px 16px -10px rgba(27,42,65,.5);
+}
+@media(max-width:760px){.print-tip{display:none}}
 
 /* ===== 打印 ===== */
 @media print{
@@ -297,8 +306,9 @@ body{
   </div>
 </div>
 
-<button class="print-btn" id="printBtn" title="打印 / 存为 PDF">⎙</button>
-<button class="totop" id="toTop" title="回到顶部">↑</button>
+<button class="print-btn" id="printBtn" title="打印 / 存为 PDF" aria-label="打印或存为 PDF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 18h16"/></svg></button>
+<span class="print-tip">存为 PDF</span>
+<button class="totop" id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
 
 <script>
 /* ============================================================
@@ -1390,8 +1400,23 @@ const GUIDE_3 = {
   });
   tt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
-  // 打印
-  document.getElementById('printBtn').onclick=()=>window.print();
+  // 打印 / 存为 PDF
+  const pb=document.getElementById('printBtn');
+  let printTipped=false;
+  pb.onclick=()=>{
+    // 首次点击给一句说明，避免用户以为点了没反应（移动端弹层提示）
+    if(!printTipped && window.matchMedia('(max-width:760px)').matches){
+      printTipped=true;
+      const t=document.createElement('div');
+      t.textContent='即将打开系统打印面板，可选择「存为 PDF」保存这份指南';
+      t.style.cssText='position:fixed;left:50%;bottom:80px;transform:translateX(-50%);'+
+        'background:rgba(27,42,65,.95);color:#F6F1E7;font-size:12.5px;line-height:1.6;'+
+        'padding:10px 16px;border-radius:12px;z-index:99;max-width:82vw;text-align:center;';
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(), 2600);
+    }
+    window.print();
+  };
 })();
 </script>
 </body>
