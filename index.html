@@ -2031,30 +2031,32 @@ function drawShareCard(ctx){
   g.fillStyle='rgba(246,241,231,.4)';g.font='600 18px sans-serif';g.textAlign='right';
   g.fillText('NO.'+proto.en.replace('THE ',''), W-58, 88);g.textAlign='left';
 
-  // 图标：先铺一层径向暗底，保证压在人像上时仍清晰
-  const ig=g.createRadialGradient(W/2,196,6,W/2,196,96);
-  ig.addColorStop(0,'rgba(23,34,52,.88)');
-  ig.addColorStop(.60,'rgba(23,34,52,.62)');
+  // 原型图标：缩小后移到肖像区左下角，避开人物头部
+  const ix=118, iy=262;
+  const ig=g.createRadialGradient(ix,iy,4,ix,iy,70);
+  ig.addColorStop(0,'rgba(23,34,52,.86)');
+  ig.addColorStop(.62,'rgba(23,34,52,.58)');
   ig.addColorStop(1,'rgba(23,34,52,0)');
-  g.fillStyle=ig; g.beginPath(); g.arc(W/2,196,96,0,7); g.fill();
-  g.font='96px sans-serif';g.textAlign='center';
-  g.fillText(proto.icon, W/2, 214);
+  g.fillStyle=ig; g.beginPath(); g.arc(ix,iy,70,0,7); g.fill();
+  g.font='58px sans-serif';g.textAlign='center';
+  g.fillText(proto.icon, ix, iy+20);
 
-  // 人物名
+  // 人物名（整体下移，确保头部区域干净）
+  g.textAlign='center';
   g.fillStyle=paper;g.font='900 76px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif';
-  g.fillText(proto.name, W/2, 318);
+  g.fillText(proto.name, W/2, 392);
 
   // 英文
   g.fillStyle='rgba(246,241,231,.55)';g.font='700 22px sans-serif';
-  g.fillText(proto.en, W/2, 356);
+  g.fillText(proto.en, W/2, 430);
 
   // 出处
   g.fillStyle=red;g.font='700 26px sans-serif';
-  g.fillText(proto.book+' · '+proto.author, W/2, 400);
+  g.fillText(proto.book+' · '+proto.author, W/2, 468);
 
   // 分割线
   g.strokeStyle='rgba(246,241,231,.16)';g.lineWidth=1;
-  g.beginPath();g.moveTo(120,434);g.lineTo(W-120,434);g.stroke();
+  g.beginPath();g.moveTo(120,498);g.lineTo(W-120,498);g.stroke();
 
   // 引文（自动折行，最多两行）
   g.fillStyle='rgba(246,241,231,.9)';g.font='italic 600 25px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif';
@@ -2068,11 +2070,11 @@ function drawShareCard(ctx){
     fsize-=1;
   }
   g.font=`italic 600 ${fsize}px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif`;
-  wrapText(g,voiceText, W/2, 480, W-170, 38);
+  wrapText(g,voiceText, W/2, 540, W-170, 36);
 
   // 三大特质
   g.font='700 24px sans-serif';
-  const tagY=588;
+  const tagY=626;
   const totalW=proto.tags.length*160;
   proto.tags.forEach((t,i)=>{
     const x=W/2-totalW/2+ i*160 + 80;
@@ -2084,7 +2086,7 @@ function drawShareCard(ctx){
 
   // 十八维小条形 —— 三列排布，用相对刻度，保证任何分数下都能看出层次差异
   g.textAlign='left';
-  const bx=52, by=652, bw=W-104;
+  const bx=52, by=676, bw=W-104;
   const allVals=DIMS.map(d=>scoreList.find(s=>s.di===d.k).score);
   const vMin=Math.min(...allVals), vMax=Math.max(...allVals);
   const span=Math.max(1,vMax-vMin); // 该用户自身的分数跨度
@@ -2142,20 +2144,20 @@ function drawPortraitLayer(g,W,H,key){
     g.globalAlpha=0.72;
     g.drawImage(img,dx,dy,dw,dh);
     g.restore();
-    // 墨色蒙版：铺满整张卡片高度，避免图片底边与纯底色之间出现接缝
-    const imgBottom=dy+dh;
+    // 墨色蒙版：头部区几乎不压暗，文字区快速加深到纯底色，避免接缝
     const grad=g.createLinearGradient(0,dy,0,H);
-    grad.addColorStop(0,'rgba(23,34,52,.14)');
-    grad.addColorStop(Math.min(0.9,(imgBottom*0.30)/H),'rgba(23,34,52,.34)');
-    grad.addColorStop(Math.min(0.94,(imgBottom*0.58)/H),'rgba(23,34,52,.74)');
-    grad.addColorStop((imgBottom*0.96)/H,'rgba(23,34,52,.96)');
-    grad.addColorStop(1,'rgba(23,34,52,1)');           // 到底部完全不透明，与卡片底色一致
+    grad.addColorStop(0,'rgba(23,34,52,.06)');
+    grad.addColorStop(0.22,'rgba(23,34,52,.10)');
+    grad.addColorStop(0.34,'rgba(23,34,52,.62)');
+    grad.addColorStop(0.48,'rgba(23,34,52,.92)');
+    grad.addColorStop(0.64,'rgba(23,34,52,1)');
+    grad.addColorStop(1,'rgba(23,34,52,1)');
     g.fillStyle=grad; g.fillRect(0,0,W,H);
-    // 左侧竖向渐隐，让品牌行与名字更清楚
+    // 左侧竖向渐隐只作用于文字区，保证品牌行与人物脸部都清楚
     const lg=g.createLinearGradient(0,0,W*0.62,0);
-    lg.addColorStop(0,'rgba(23,34,52,.58)');
+    lg.addColorStop(0,'rgba(23,34,52,.42)');
     lg.addColorStop(1,'rgba(23,34,52,0)');
-    g.fillStyle=lg; g.fillRect(0,0,W*0.62,Math.min(H,imgBottom));
+    g.fillStyle=lg; g.fillRect(0,330,W*0.62,H-330);
     return;
   }
   // 无插画：画同心圆「印记」，与卡片右侧的印章式兜底同款
