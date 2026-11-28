@@ -1416,23 +1416,22 @@ function portraitSVG(key){
   const d0 = (typeof DIMS!=='undefined') ? DIMS.find(d=>d.k===key) : null;
   if(p0){
     const en = (p0.en||'').replace('THE ','');
-    const chars = [...en].slice(0,10);
     return `<svg viewBox="0 0 240 300" class="portrait-svg" aria-hidden="true">
-      <defs><radialGradient id="sg${key}" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stop-color="rgba(168,68,58,.34)"/>
-        <stop offset="68%" stop-color="rgba(168,68,58,.10)"/>
+      <defs><radialGradient id="sg${key}" cx="50%" cy="46%" r="50%">
+        <stop offset="0%" stop-color="rgba(168,68,58,.30)"/>
+        <stop offset="70%" stop-color="rgba(168,68,58,.09)"/>
         <stop offset="100%" stop-color="rgba(168,68,58,0)"/>
       </radialGradient></defs>
-      <circle cx="120" cy="140" r="104" fill="url(#sg${key})"/>
-      <circle cx="120" cy="140" r="86" fill="none" stroke="rgba(246,241,231,.16)" stroke-width="1"/>
-      <circle cx="120" cy="140" r="96" fill="none" stroke="rgba(168,68,58,.28)" stroke-width="1" stroke-dasharray="2 6"/>
-      <text x="120" y="150" text-anchor="middle" font-size="26" font-weight="900"
-            letter-spacing="6" fill="rgba(246,241,231,.80)">${d0?d0.n:''}</text>
-      <text x="120" y="178" text-anchor="middle" font-size="9" font-weight="700"
-            letter-spacing="4" fill="rgba(168,68,58,.85)">${d0?d0.en:''}</text>
-      <path d="M84 196 H156" stroke="rgba(246,241,231,.20)" stroke-width="1"/>
-      ${chars.map((c,i)=>`<text x="120" y="${218+i*15}" text-anchor="middle" font-size="10"
-            font-weight="700" letter-spacing="3" fill="rgba(246,241,231,.34)">${c}</text>`).join('')}
+      <circle cx="120" cy="146" r="98" fill="url(#sg${key})"/>
+      <circle cx="120" cy="146" r="72" fill="none" stroke="rgba(246,241,231,.15)" stroke-width="1"/>
+      <circle cx="120" cy="146" r="80" fill="none" stroke="rgba(168,68,58,.26)" stroke-width="1" stroke-dasharray="2 7"/>
+      <text x="120" y="140" text-anchor="middle" font-size="22" font-weight="900"
+            letter-spacing="5" fill="rgba(246,241,231,.84)">${d0?d0.n:''}</text>
+      <text x="120" y="166" text-anchor="middle" font-size="8.5" font-weight="700"
+            letter-spacing="3" fill="rgba(168,68,58,.9)">${d0?d0.en:''}</text>
+      <path d="M100 182 H140" stroke="rgba(246,241,231,.18)" stroke-width="1"/>
+      <text x="120" y="200" text-anchor="middle" font-size="8" font-weight="700"
+            letter-spacing="2.6" fill="rgba(246,241,231,.32)">${en}</text>
     </svg>`;
   }
   const cfg = PORTRAIT_FIG[key];
