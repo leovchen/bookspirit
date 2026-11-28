@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="书灵 · 你是文学名著哪个人物？45道场景题，测出你最像哪本书里的哪个人物。基于文学人物原型理论，12维人格图谱。">
+<meta name="description" content="书灵 · 你是文学名著哪个人物？63道场景题，测出你最像哪本书里的哪个人物。基于文学人物原型理论，18维人格图谱。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%231B2A41%27/%3E%3Cpath d=%27M20 14h18a6 6 0 016 6v30l-15-8-15 8V20a6 6 0 016-6z%27 fill=%27%23F6F1E7%27/%3E%3Ccircle cx=%2729%27 cy=%2728%27 r=%274%27 fill=%27%23A8443A%27/%3E%3C/svg%3E">
 <title>书灵 · 你是文学名著哪个人物？</title>
 <style>
@@ -100,7 +100,7 @@ button:disabled{cursor:not-allowed}
 .q-pct b{color:var(--red);font-weight:900;font-size:15px}
 .q-bar{height:3px;background:var(--paper2);border-radius:3px;overflow:hidden;margin-bottom:10px}
 .q-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red-d),var(--red));border-radius:3px;transition:width .3s}
-#qDots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#qDots{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}
 #qDots i{height:3px;border-radius:2px;background:var(--paper2);transition:all .25s}
 #qDots i.part{background:rgba(168,68,58,.45)}
 #qDots i.done{background:var(--red)}
@@ -368,9 +368,9 @@ button:disabled{cursor:not-allowed}
   .home-sub{font-size:23px}
   .home-line{margin:0 auto 30px}
   .home-lead{font-size:17px;margin-bottom:36px}
-  .home-stats{max-width:440px}
-  .btn-primary{max-width:330px}
-  .home-hint{max-width:330px}
+  .home-stats{max-width:440px;margin-left:auto;margin-right:auto}
+  .btn-primary{max-width:330px;margin-left:auto;margin-right:auto}
+  .home-hint{max-width:330px;margin-left:auto;margin-right:auto}
   .hstat b{font-size:26px}
   .home-notice{width:100%}
   .home-notice ul{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
@@ -426,9 +426,9 @@ button:disabled{cursor:not-allowed}
         遇见一个<b>和你一模一样的人</b>。
       </p>
       <div class="home-stats">
-        <div class="hstat"><b>45</b><span>道场景题</span></div>
-        <div class="hstat"><b>12</b><span>文学人格维度</span></div>
-        <div class="hstat"><b>8</b><span>分钟完成</span></div>
+        <div class="hstat"><b>63</b><span>道场景题</span></div>
+        <div class="hstat"><b>18</b><span>文学人格维度</span></div>
+        <div class="hstat"><b>11</b><span>分钟完成</span></div>
       </div>
       <button class="btn-primary" id="btnStart">开始探索 →</button>
       <div class="home-hint">凭第一直觉作答 · 答案只在你的设备</div>
@@ -455,12 +455,12 @@ button:disabled{cursor:not-allowed}
       <div class="q-toprow">
         <span style="display:flex;align-items:center;gap:9px;min-width:0">
           <button class="q-quit" id="btnQuit" style="display:inline-block">←</button>
-          <span class="q-step">第 <b id="qNum">01</b> / <span id="qTotal">45</span> 题</span>
+          <span class="q-step">第 <b id="qNum">01</b> / <span id="qTotal">63</span> 题</span>
         </span>
         <span class="q-pct"><b id="qPct">0</b>%</span>
       </div>
       <div class="q-bar"><i id="qBarFill"></i></div>
-      <div id="qDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="qDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
   <div class="q-body">
@@ -488,7 +488,7 @@ button:disabled{cursor:not-allowed}
 /* ===== 01-data.js ===== */
 /* ============================================================
    书灵 · 核心数据
-   12 个文学人格维度 / 5 级分层 / 12 位名著人物原型
+   18 个文学人格维度 / 5 级分层 / 18 位名著人物原型
    全部原创撰写；人物取自公版名著，人物自白为据原著精神原创，不引用原文
    ============================================================ */
 
@@ -587,7 +587,55 @@ const DIMS = [
     strengths:['适应力强','见多识广','心态开放'],
     blindspots:['难以扎根','承诺说得轻'],
     fields:['旅行','自由职业','跨文化','探险','内容'],
-    growth:'游荡也要有锚。给心留一个可以回去的地方，走得再远都不会空。' }
+    growth:'游荡也要有锚。给心留一个可以回去的地方，走得再远都不会空。' },
+
+  { k:'M', n:'精微', en:'PURE', icon:'💎', color:'#8C5A7A',
+    short:'把纯度抠到极致',
+    desc:'你对"掺了杂质"的东西有生理性的不适。一句敷衍、一点算计、半颗真心，别人还在替你找理由，你已经尝出来了。你不吵不闹，只是安静地把那个人从心里挪出去。',
+    strengths:['分辨极准','心里有杆秤','不肯将就'],
+    blindspots:['容易把世界推远','一件小事能内耗很久'],
+    fields:['文学','艺术','编辑','鉴定','深度内容'],
+    growth:'精微是你的天分，别让它变成一堵墙。允许别人有粗糙的时候，你会活得松一些。' },
+
+  { k:'N', n:'峻骨', en:'STEADFAST', icon:'🗿', color:'#45566B',
+    short:'可以被亏待，不能被看轻',
+    desc:'你能吃苦、能让步、能沉默很久，但有一条线谁都不能踩：你必须被当成一个平等的人。一旦被轻慢，你不会争辩，只会把温度全部收走，然后走开。',
+    strengths:['底线极硬','不靠讨好活着','离开时干脆'],
+    blindspots:['容易把"被冒犯"放大','用冷处理代替沟通'],
+    fields:['法务','教育','独立执业','编辑','公益'],
+    growth:'你的骨头很硬，但不必每次都拿它去撞墙。有些冒犯只是别人笨，说一句"我不喜欢这样"，比转身走掉省力。' },
+
+  { k:'O', n:'悍断', en:'SURVIVOR', icon:'🌾', color:'#A2542F',
+    short:'活下去，比体面要紧',
+    desc:'别人还在犹豫要不要撕破脸，你已经算清了这一局该怎么赢。你不怕被说狠，你怕的是手里没牌。局面越乱你越清醒，因为你知道眼泪救不了任何人。',
+    strengths:['危机中极稳','执行力强','会抓资源'],
+    blindspots:['容易伤到身边人','赢得太绝'],
+    fields:['创业','销售','危机公关','地产','资源整合'],
+    growth:'你赢的本事很强，输的本事要练。留一点汤给别人，你的地盘才守得久。' },
+
+  { k:'P', n:'冷眼', en:'OUTSIDER', icon:'❄️', color:'#4B6B6E',
+    short:'不表演，也不附和',
+    desc:'你身上有一种奇怪的平静：别人哭、别人怒、别人热烈地表态，你只是看着。你不是冷血，你只是没办法为不属于自己的情绪买单。你的诚实近乎残酷，但你从不骗人。',
+    strengths:['不被裹挟','看得清','不虚伪'],
+    blindspots:['显得不近人情','动力容易枯竭'],
+    fields:['研究','数据','纪实','技术','档案'],
+    growth:'你的冷静是稀缺品，但人总得有温度。给自己找一个"很在意的小东西"，它会把你接回人间。' },
+
+  { k:'Q', n:'孤胆', en:'LONE', icon:'🐟', color:'#33584A',
+    short:'一个人也要做完',
+    desc:'你不太会解释，也不太好意思求助。事情来了，你把袖子一挽就去干，疼也不吭声。你信手上的活胜过嘴上的话，所以你常常是最后还留在场上的那个。',
+    strengths:['抗压强','手艺过硬','不推责任'],
+    blindspots:['把孤独当勋章','不肯接受帮助'],
+    fields:['外科','工程','技术骨干','极限行业','手艺'],
+    growth:'你不必永远一个人扛。接住别人递来的绳子，不是认输，是让这条路走得更长。' },
+
+  { k:'R', n:'痴狂', en:'ZEALOT', icon:'🐎', color:'#B8842E',
+    short:'我信的东西比现实更真',
+    desc:'你心里有一个别人看不见的世界，那里有骑士、有使命、有值得全力以赴的事。你能把一件平常的事说出光来，也常常因为太投入被现实撞得头破血流。可你从不后悔。',
+    strengths:['感染力极强','信念坚定','能把人带起来'],
+    blindspots:['容易自我感动','看不清现实的边界'],
+    fields:['演说','内容','直播','品牌','公益倡导'],
+    growth:'你的热情是稀缺资源，但要给它配一副缰绳。冲锋之前，先看粮草和地图。' }
 ];
 
 /* 5 级分层：比二分的 MBTI 更细腻 */
@@ -791,16 +839,113 @@ const PROTOS = {
       { t:'《在路上》', a:'杰克·凯鲁亚克', why:'同一种"上路"的冲动，读来血脉喷张。' },
       { t:'《百年孤独》', a:'马尔克斯', why:'走再远也绕不开的来处，会让你沉默很久。' }
     ],
-    growth:'游荡也要有锚。给心留一个可以回去的地方，走得再远都不会空。' }
+    growth:'游荡也要有锚。给心留一个可以回去的地方，走得再远都不会空。' },
+
+  M:{ name:'林黛玉', en:'THE EXQUISITE', icon:'💎',
+    book:'《红楼梦》', author:'曹雪芹',
+    voice:'我不怕没人懂。我怕的是，有人半懂不懂地走近我。',
+    tags:['纯度极高','一眼看穿敷衍','不屑争辩'],
+    desc:'你身上有一台极精密的仪器，专门用来分辨"真"和"差不多真"。别人说一句场面话，你能听出里面掺了几分敷衍；别人递来半颗心，你立刻知道那不是全部。你不吵，也不点破，只是安静地把他从"自己人"那一栏挪出去。',
+    echo:'这个时代什么都能凑合：凑合的饭局、凑合的合作、凑合的关系。而你偏偏凑合不了。你因此被人说"太敏感""想太多"，可你心里清楚，你不是敏感，你只是不愿意把珍贵的东西交给不珍惜它的人。',
+    strengths:['分辨力极强','审美极高','绝不违心'],
+    blindspots:['一句敷衍能记很久','用沉默代替质问'],
+    scene:'若在这本书里，你就是那个在满堂笑语中忽然安静下来的人。别人以为你累了，只有你自己知道——刚才那句话，你已经听出了不对。',
+    books:[
+      { t:'《红楼梦》', a:'曹雪芹', why:'你会在这份"宁缺毋滥"的洁癖里，认出自己那点不肯将就的孤高。' },
+      { t:'《呼兰河传》', a:'萧红', why:'同样是极细的感受力，把冷淡的人间写出温度。' },
+      { t:'《人间失格》', a:'太宰治', why:'当敏感变成负担，这本书会让你知道自己并不孤单。' }
+    ],
+    growth:'你的精密不该只用来验别人，也要用来护自己。允许粗糙的人存在，你不必把他们请进心里，但也不必为此难过一整夜。' },
+
+  N:{ name:'简·爱', en:'THE UPRIGHT', icon:'🗿',
+    book:'《简·爱》', author:'夏洛蒂·勃朗特',
+    voice:'我可以什么都没有，但不能被谁看低了去。',
+    tags:['底线清楚','不靠讨好','走时干脆'],
+    desc:'你能忍很多：忍冷落、忍辛苦、忍不公平的分配。但有一条线你从不退：你必须被当成一个平等的人来对待。一旦有人用钱、用地位、用"我为你好"来压你，你会立刻把温度全部收回，然后安静地退场。',
+    echo:'在一个讲究"会来事"的环境里，你显得有点硬。可正是这份硬，让你在一堆随波逐流的人里站得住。你不争不抢，也不肯弯腰；你把尊严看得比机会重——这在这个年代，几乎算一种奢侈。',
+    strengths:['底线极硬','契约精神强','离开时不留把柄'],
+    blindspots:['容易把冒犯放大','用冷处理代替说清'],
+    scene:'若在这本书里，你是那个在所有人都劝你"将就一下"的时候，平静地说"不"的人。你没有摔门，也没有哭闹，你只是把该带走的带走，把不该留的留下。',
+    books:[
+      { t:'《简·爱》', a:'夏洛蒂·勃朗特', why:'你会在这份"平等才配谈爱"的倔强里，看见自己的骨头。' },
+      { t:'《小妇人》', a:'路易莎·奥尔科特', why:'另一种"不靠婚姻改命"的自立，读来会心。' },
+      { t:'《第二性》', a:'波伏娃', why:'把你模糊感受到的那口气，说成了清楚的道理。' }
+    ],
+    growth:'你的骨头很硬，但不必每次都拿它去撞墙。有些冒犯只是对方笨，说一句"我不喜欢这样"，比转身走掉省力得多。' },
+
+  O:{ name:'郝思嘉', en:'THE SURVIVOR', icon:'🌾',
+    book:'《飘》', author:'玛格丽特·米切尔',
+    voice:'天塌下来也别哭。先想办法活下去，活下去了再谈别的。',
+    tags:['极能扛事','抓得住资源','不认输'],
+    desc:'你身上有一种近乎本能的清醒：局面越糟，你越知道下一步该抓什么。别人还在哭、还在抱怨、还在等谁来救，你已经在算手里还剩几张牌。你不喜欢"狠"这个词，但你确实愿意为了守住重要的东西，做出别人下不了手的决定。',
+    echo:'太平日子里，你或许只是个精明的人；一旦风浪起来，你身上那股劲就藏不住了。这个时代奖励的正是你这种人——能在废墟里站起来，把散掉的东西重新拢成一块的人。',
+    strengths:['危机中极稳','资源整合强','绝不坐等'],
+    blindspots:['容易伤到身边人','赢了却觉得空'],
+    scene:'若在这本书里，你是那个在火光里拖着家人往外跑、还顺手带走一袋粮食的人。你没有工夫悲伤，因为所有人都指着你。',
+    books:[
+      { t:'《飘》', a:'玛格丽特·米切尔', why:'你会在这份"为了活下去不惜一切"的狠劲里，看到自己的影子。' },
+      { t:'《教父》', a:'马里奥·普佐', why:'另一种冷静地经营权力与家族的方式。' },
+      { t:'《活着》', a:'余华', why:'同样是硬扛，这一本提醒你：扛住了，也别忘了为什么扛。' }
+    ],
+    growth:'你赢的本事很强，输的本事要练。留一点汤给身边的人，你的地盘才守得久；偶尔说一句"我也怕"，不会让你失去掌控。' },
+
+  P:{ name:'默尔索', en:'THE OUTSIDER', icon:'❄️',
+    book:'《局外人》', author:'加缪',
+    voice:'我不是不难过。我只是不愿意演给别人看。',
+    tags:['不表演','近乎残酷的诚实','情绪低耗'],
+    desc:'你身上有一种让人不安的平静。别人哭、别人怒、别人热烈地表态，你只是看着，心里甚至有点困惑：为什么一定要这样？你不是没有感情，你只是拒绝为不属于自己的情绪买单。你的诚实近乎残酷，但你从不骗人，包括不骗自己。',
+    echo:'这是个要求你随时随地"表现出热情"的世界：朋友圈要阳光，开会要积极，连悲伤都得有合适的表情。而你偏偏做不到。你被说冷漠、说不上进，可你只是不愿意把自己活成一场表演。',
+    strengths:['不被裹挟','看得极清','不虚伪'],
+    blindspots:['显得不近人情','动力容易枯竭'],
+    scene:'若在这本书里，你是那个在葬礼上没有掉眼泪、于是被所有人判定为"冷血"的人。只有你知道，你只是不喜欢在别人的注视下处理自己的心事。',
+    books:[
+      { t:'《局外人》', a:'加缪', why:'你会在这份"不肯表演"的诚实里，第一次觉得自己不奇怪。' },
+      { t:'《悉达多》', a:'赫尔曼·黑塞', why:'另一种向内的路，教你怎么和自己的空相处。' },
+      { t:'《瓦尔登湖》', a:'梭罗', why:'一个人、一片湖，把"少一点"过成了丰盛。' }
+    ],
+    growth:'你的冷静是稀缺品，但人总得有点温度。给自己找一个"确实很在意的小东西"——一只猫、一部片子、一个人——它会把你稳稳接回人间。' },
+
+  Q:{ name:'圣地亚哥', en:'THE LONE', icon:'🐟',
+    book:'《老人与海》', author:'海明威',
+    voice:'疼就疼吧。反正这条船，我自己能划回去。',
+    tags:['一个人也要做完','手艺过硬','不解释'],
+    desc:'你不擅长解释，更不好意思求助。事情来了，你把袖子一挽就干，疼也不吭声。你信手上的活胜过嘴上的话，所以你常常是最后还留在场上的那个人。别人问你累不累，你说"还行"，然后就真的又干了一夜。',
+    echo:'这个时代奖励会表达的人：会讲故事的拿资源，会包装的卖高价。而你只会把活干好。你被抢过功、被压过价，可你依然是所有人出事时第一个想到的名字——因为关键时刻，只有你真的在。',
+    strengths:['抗压惊人','手艺扎实','从不推责'],
+    blindspots:['把孤独当勋章','不肯接受帮助'],
+    scene:'若在这本书里，你是那个独自出海、与一条大鱼缠斗三天的人。回来时鱼只剩骨架，可你从来没觉得自己输了。',
+    books:[
+      { t:'《老人与海》', a:'海明威', why:'你会在这份"人可以被击倒，但不能被击垮"的硬里，认出自己。' },
+      { t:'《白鲸》', a:'梅尔维尔', why:'另一种与海死磕的执念，读来胸口发紧。' },
+      { t:'《月亮与六便士》', a:'毛姆', why:'提醒你：埋头干活的人，也该抬头看看天。' }
+    ],
+    growth:'你不必永远一个人扛。接住别人递来的绳子，不是认输，是让这条路能走得更长一些。' },
+
+  R:{ name:'堂吉诃德', en:'THE ZEALOT', icon:'🐎',
+    book:'《堂吉诃德》', author:'塞万提斯',
+    voice:'你们看见的是风车。我看见的是一个必须被战胜的巨人。',
+    tags:['信念感极强','能把人带起来','浪漫到不讲道理'],
+    desc:'你心里有一个别人看不见的世界，那里有骑士、有使命、有值得全力以赴的事。你能把一件平常的事说出光来，让听的人也跟着热血。你常常因为太投入而被现实撞得头破血流，可你从不后悔，下次还是会冲。',
+    echo:'这个时代最缺的不是聪明人，是还愿意相信点什么的人。你被笑过天真、被说过不切实际，但你身上那股热气，恰恰是别人早就丢掉的东西。你活着的样子，本身就是一种说服。',
+    strengths:['感染力极强','信念不动摇','能点燃一群人'],
+    blindspots:['容易自我感动','看不清现实的边界'],
+    scene:'若在这本书里，你是那个把旅店当城堡、把羊群当敌军的人。所有人都笑你，可你活得比他们任何一个人都用力。',
+    books:[
+      { t:'《堂吉诃德》', a:'塞万提斯', why:'你会在这份"明知是风车也要冲"的痴里，看见自己那团火。' },
+      { t:'《小王子》', a:'圣埃克苏佩里', why:'同样是"不讲道理"的相信，读来会心疼又心暖。' },
+      { t:'《了不起的盖茨比》', a:'菲茨杰拉德', why:'另一种把幻想活成现实的代价，值得你提前知道。' }
+    ],
+    growth:'你的热情是稀缺资源，但要给它配一副缰绳。冲锋之前，先看粮草和地图——不然你带的这支队伍，会跟着你一起陷进去。' }
 };
 
 /* ===== 02-questions.js ===== */
 /* ============================================================
-   书灵 · 45 道原创题
+   书灵 · 63 道原创题
    全部为情境选择题。每个选项追求"有画面、有隐喻、有余味"，
    避免直白的自我描述，用意象与场景把心理说出来。
    每题归属一个主维度，选项按契合度计 4/3/2/1 分
-   维度分布：A4 B4 C3 D4 E4 F3 G4 H3 I4 J4 K4 L4 = 45
+   维度分布：A4 B4 C3 D4 E4 F3 G4 H3 I4 J4 K4 L4
+             M3 N3 O3 P3 Q3 R3 = 63
    ============================================================ */
 
 const QUESTIONS = [
@@ -1084,18 +1229,132 @@ const QUESTIONS = [
     {t:'太痛快了。我最爱前路未卜的那点野，惊喜都藏在计划之外。',v:4},
     {t:'想过，可临出门，还是忍不住简单理一理，心里才有点底。',v:3},
     {t:'不大敢。没有安排，我会很没着落。',v:2},
-    {t:'受不住。行程必须提前一日排得清清楚楚，才敢出门。',v:1}]}
+    {t:'受不住。行程必须提前一日排得清清楚楚，才敢出门。',v:1}]},
+
+  /* ---------- M 精微 3题 ---------- */
+  {q:'你替一位朋友高兴了很久，直到他一句话里露了点别的东西。那一瞬，你心里——',dim:'M',opts:[
+    {t:'像有人在我耳边轻轻敲了一下。那点"不太对"，我听得清清楚楚，一时半会儿消不掉。',v:4},
+    {t:'留了个印子。往后相处，我会不自觉地多看两眼、多听两句。',v:3},
+    {t:'大概是我想多了。人家未必有那个意思，何必自己添堵。',v:2},
+    {t:'根本没听出来。后来别人提起，我才后知后觉。',v:1}]},
+
+  {q:'一段关系里，对方给的都是"够用的好"：不冷不热，不出错，也不动人。你会——',dim:'M',opts:[
+    {t:'难受到说不出话。我受不了这种"差不多"，宁可清清楚楚地坏，也不要温温吞吞的好。',v:4},
+    {t:'心里一直悬着。说不上哪里不对，总之就是填不满。',v:3},
+    {t:'能过就过吧。世上哪来那么多刚刚好。',v:2},
+    {t:'挺好的。稳定比心动靠谱，我不贪那个。',v:1}]},
+
+  {q:'被人敷衍地夸了一句"你真的很棒"，你听见的是——',dim:'M',opts:[
+    {t:'一句客套。它的重量，我掂得出来，跟真心夸的那句差得远。',v:4},
+    {t:'有点空。不过人家也是好意，我笑着应了。',v:3},
+    {t:'挺开心的。有人夸总是好事。',v:2},
+    {t:'挺好，我也确实不错。',v:1}]},
+
+  /* ---------- N 峻骨 3题 ---------- */
+  {q:'饭桌上，有人拿你的出身或境况开了个"无伤大雅"的玩笑，满桌都笑。你——',dim:'N',opts:[
+    {t:'笑不出来。这一顿我照样吃完，但这个人，从今天起我不会再深交。',v:4},
+    {t:'脸上过得去，心里那扇门已经合上了一半。',v:3},
+    {t:'有点不舒服，但也就算了，谁还没个嘴上没把门的。',v:2},
+    {t:'跟着笑了。开个玩笑而已，别把自己看得太重。',v:1}]},
+
+  {q:'一份你完全能胜任的机会摆在面前，代价是要对某个人低一次头。你——',dim:'N',opts:[
+    {t:'这个机会我不要。低头换来的东西，往后每次用都会硌手。',v:4},
+    {t:'会犹豫很久。要，还是不要，我在心里来回走了很多遍。',v:3},
+    {t:'低一次头算什么，事办成了才是真的。',v:2},
+    {t:'立刻就应了。面子能当饭吃吗。',v:1}]},
+
+  {q:'有人对你说："你这个人啊，就是太把自己当回事。"你心里第一反应是——',dim:'N',opts:[
+    {t:'那我把你当回事了吗？不必了。这句话说完，你在我这儿的分量就归零了。',v:4},
+    {t:'刺了一下。我记住这句话，也记住说这话的人。',v:3},
+    {t:'也许吧。我确实该反省一下自己。',v:2},
+    {t:'说得对，我以后注意。',v:1}]},
+
+  /* ---------- O 悍断 3题 ---------- */
+  {q:'一个项目已经烂到根子上，所有人还在开会讨论"再撑一撑"。你——',dim:'O',opts:[
+    {t:'当场把账算给大家看：还能撑几天、撑下去要赔多少。要砍就今天砍。',v:4},
+    {t:'私下先把自己那部分撤干净，然后等人来问我怎么办。',v:3},
+    {t:'再看看吧。万一下个月有转机呢。',v:2},
+    {t:'大家都说要撑，那就撑。我一个人拍不了板。',v:1}]},
+
+  {q:'局面很糟，你必须做一个会伤到某些人的决定。你——',dim:'O',opts:[
+    {t:'做。我会尽量把伤害降到最小，但这件事必须有人来做，那就我来。',v:4},
+    {t:'做，但做完之后我会想办法补偿，尽量不留怨。',v:3},
+    {t:'能拖就拖。总盼着有人替我背这个。',v:2},
+    {t:'做不了。我宁可自己吃亏，也不想去伤谁。',v:1}]},
+
+  {q:'别人说你"太现实""太狠"，你心里——',dim:'O',opts:[
+    {t:'他们说得没错，但这正是我活到今天的原因。软的人，早被淘汰了。',v:4},
+    {t:'有点刺，但我不打算改。该硬的时候我必须硬。',v:3},
+    {t:'会难受。我是不是真的变得不好相处了。',v:2},
+    {t:'很在意。我不想被人这样看。',v:1}]},
+
+  /* ---------- P 冷眼 3题 ---------- */
+  {q:'一群人正在为一件你觉得"根本不值得"的事群情激愤。你——',dim:'P',opts:[
+    {t:'站在旁边看着。我知道这话说出来会扫兴，可我实在装不出那份热。',v:4},
+    {t:'不参与，也不泼冷水。等这阵风过去，我就走。',v:3},
+    {t:'跟着应两句。不合群太难看了。',v:2},
+    {t:'很快被带进去，跟着一起气、一起骂。',v:1}]},
+
+  {q:'一件本该让你难过的事发生了，你发现自己居然很平静。你——',dim:'P',opts:[
+    {t:'不觉得奇怪。我一向如此，情绪这东西，来得慢，也留不住。',v:4},
+    {t:'有点不安。我是不是哪里坏掉了。',v:3},
+    {t:'大概是还没反应过来，过两天就难受了。',v:2},
+    {t:'不可能。我一定是在硬撑，得找人说说。',v:1}]},
+
+  {q:'需要你在一场仪式上表现出"应有的情绪"，而你心里其实什么都没有。你——',dim:'P',opts:[
+    {t:'做不出来。我可以到场，可以帮忙，但那些眼泪和激动，我演不了。',v:4},
+    {t:'尽量配合，可表情大概还是不太对。',v:3},
+    {t:'该有的样子总会有的。人活着，总要给场合一点面子。',v:2},
+    {t:'这有什么难的。什么场合该什么表情，我清楚得很。',v:1}]},
+
+  /* ---------- Q 孤胆 3题 ---------- */
+  {q:'一件很难的事落到你头上，没人搭手。你的第一反应是——',dim:'Q',opts:[
+    {t:'自己上手。做不完就熬夜，做不好就重来。求人不如求己，这话我信。',v:4},
+    {t:'先自己干着，实在顶不住了再去找人。',v:3},
+    {t:'立刻找人说。一个人扛，扛到什么时候。',v:2},
+    {t:'先看看有谁愿意接，我最好别是那个最后留下的。',v:1}]},
+
+  {q:'你已经连着熬了很多天，身体开始报警。有人问"要不要帮忙"，你——',dim:'Q',opts:[
+    {t:'笑笑说"还行"。这三个字说出来，我反而觉得踏实。',v:4},
+    {t:'说"不用不用"，然后回去继续自己弄。',v:3},
+    {t:'那就麻烦你了。省点力气，何乐不为。',v:2},
+    {t:'太好了，赶紧把活分出去。',v:1}]},
+
+  {q:'你更愿意被人怎么记住？',dim:'Q',opts:[
+    {t:'"那件事，最后是他一个人做成的。"——这句话就够了。',v:4},
+    {t:'"他很靠得住，交给他就放心。"',v:3},
+    {t:'"他很会带人，跟着他轻松。"',v:2},
+    {t:'"他很会说，把大家都讲动了。"',v:1}]},
+
+  /* ---------- R 痴狂 3题 ---------- */
+  {q:'你打算做一件所有人都说不靠谱的事，你自己也清楚成功的可能很小。你——',dim:'R',opts:[
+    {t:'还是要做。人这一辈子，总得为一件"不划算"的事拼过一次。',v:4},
+    {t:'做，但先偷偷留好退路，不让人看出来。',v:3},
+    {t:'先放一放。等条件成熟了再说吧。',v:2},
+    {t:'算了。概率这么低，何必拿自己开玩笑。',v:1}]},
+
+  {q:'你在讲一件自己真正在意的事，眼里有光，可对面的人明显在敷衍。你——',dim:'R',opts:[
+    {t:'越讲越起劲。他不懂没关系，我信它，它就有分量。',v:4},
+    {t:'讲完这一段就收了，但心里还是有点凉。',v:3},
+    {t:'赶紧打住，换个大家都爱听的话题。',v:2},
+    {t:'立刻没了兴致。没人捧场，讲它干什么。',v:1}]},
+
+  {q:'回头看那些"当年太天真"的自己，你的感觉是——',dim:'R',opts:[
+    {t:'一点不后悔。那时候的我，比现在还敢活。',v:4},
+    {t:'有点心疼，但也很珍惜。',v:3},
+    {t:'确实傻。要是早点懂事就好了。',v:2},
+    {t:'不愿回想。那些事现在看只会让我难堪。',v:1}]}
 ];
 
 /* ===== 03-render.js ===== */
 /* ============================================================
    书灵 · 渲染层
-   雷达图 / 结果页（12 模块）
+   雷达图 / 结果页（14 模块）
    ============================================================ */
 
 /* ---------- 雷达图 ---------- */
 function radarSVG(scores){
-  const N=DIMS.length, R=110, cx=150, cy=150;
+  const N=DIMS.length, R=136, cx=174, cy=174;
   const ang=i=>-Math.PI/2 + i*2*Math.PI/N;
   const pt=(i,r)=>[cx+r*Math.cos(ang(i)), cy+r*Math.sin(ang(i))];
   const lv=[0.25,0.5,0.75,1];
@@ -1103,11 +1362,11 @@ function radarSVG(scores){
   let grid='';
   lv.forEach(k=>{
     const pts=DIMS.map((_,i)=>pt(i,R*k).map(v=>v.toFixed(1)).join(',')).join(' ');
-    grid+=`<polygon points="${pts}" fill="none" stroke="#DCD3BF" stroke-width="${k===1?1.4:0.8}"/>`;
+    grid+=`<polygon points="${pts}" fill="none" stroke="#DCD3BF" stroke-width="${k===1?1.3:0.7}"/>`;
   });
   // 轴线
   let axes='';
-  DIMS.forEach((_,i)=>{const [x,y]=pt(i,R);axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E7E0CE" stroke-width="0.8"/>`;});
+  DIMS.forEach((_,i)=>{const [x,y]=pt(i,R);axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E7E0CE" stroke-width="0.7"/>`;});
   // 数据多边形
   const dpts=DIMS.map((d,i)=>{
     const r=R*Math.max(0.12, scores[i]/100);
@@ -1118,18 +1377,19 @@ function radarSVG(scores){
   DIMS.forEach((d,i)=>{
     const r=R*Math.max(0.12, scores[i]/100);
     const [x,y]=pt(i,r);
-    dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${d.color}" stroke="#fff" stroke-width="1.5"/>`;
+    dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${d.color}" stroke="#fff" stroke-width="1.4"/>`;
   });
-  // 标签
+  // 标签：18 轴，向外多留一档，靠上的往下压、靠下的往上提，避免贴边
   let labels='';
   DIMS.forEach((d,i)=>{
-    const [x,y]=pt(i,R+22);
-    const anchor=Math.abs(x-cx)<6?'middle':(x>cx?'start':'end');
-    labels+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="10.5" font-weight="800" fill="#6B6355" text-anchor="${anchor}">${d.n}</text>`;
+    const [x,y0]=pt(i,R+19);
+    const y = y0 + (y0<cy-0.5 ? 3.5 : (y0>cy+0.5 ? -1 : 3.5));
+    const anchor=Math.abs(x-cx)<14?'middle':(x>cx?'start':'end');
+    labels+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="13.5" font-weight="800" fill="#5D5647" text-anchor="${anchor}">${d.n}</text>`;
   });
-  return `<svg viewBox="0 0 300 300" class="radar-svg-inner">
+  return `<svg viewBox="0 0 348 348" class="radar-svg-inner">
     ${grid}${axes}
-    <polygon points="${dpts}" fill="rgba(168,68,58,.20)" stroke="#A8443A" stroke-width="2"/>
+    <polygon points="${dpts}" fill="rgba(168,68,58,.20)" stroke="#A8443A" stroke-width="2" stroke-linejoin="round"/>
     ${dots}${labels}
   </svg>`;
 }
@@ -1172,14 +1432,14 @@ function renderLitResult(ctx){
   const radar=`
     <section class="sec" id="sec-radar">
       <div class="sec-kicker">PERSONALITY MAP</div>
-      <h2>你的 12 维文学人格图谱</h2>
+      <h2>你的 18 维文学人格图谱</h2>
       <div class="radar-card">
         <div class="radar-svg">${radarSVG(scores)}</div>
         <div class="radar-note">
           <b>怎么看这张图？</b>
           <p>越靠外的维度，越是你身上最浓的那一笔。形状不怕"歪"——有尖角的图才是活的，那些尖角就是你区别于所有人的地方。</p>
           <div class="radar-legend"><i></i> 你的真实作答分布</div>
-          <p class="radar-tip">这张图不是固定模板，每一根轴都由你这 45 道题的真实选择算出。</p>
+          <p class="radar-tip">这张图不是固定模板，每一根轴都由你这 63 道题的真实选择算出。</p>
         </div>
       </div>
     </section>`;
@@ -1310,7 +1570,7 @@ function renderLitResult(ctx){
   const gallery=`
     <section class="sec">
       <div class="sec-kicker">THE ARCHETYPES</div>
-      <h2>书灵 · 12 位人物原型</h2>
+      <h2>书灵 · 18 位人物原型</h2>
       <p class="intro">每一种人格底色，都对应一本书里的一个灵魂。你属于其中之一，但不止于此。</p>
       <div class="talent-gallery">
         ${DIMS.map(d=>{
@@ -1356,9 +1616,9 @@ function renderLitResult(ctx){
         <div class="ge-glow"></div>
         <div class="ge-top">
           <span class="ge-icon">❖</span>
-          <span class="ge-badge">12 型 · 6 大维度 · 全文原创</span>
+          <span class="ge-badge">18 型 · 6 大维度 · 全文原创</span>
         </div>
-        <div class="ge-title">12 型文学原型<br>灵魂暗面 · 现世生存指南</div>
+        <div class="ge-title">18 型文学原型<br>灵魂暗面 · 现世生存指南</div>
         <p class="ge-desc">测试告诉你"你像谁"。这份指南告诉你：你不敢承认的暗面、宿命般的天敌与同频者、你的天赋该往哪儿使、钱会从哪儿漏走，以及三条让你活得更顺的现世法则。</p>
         <div class="ge-mini">
           <span>▍灵魂暗面</span><span>▍宿命羁绊</span><span>▍降维打击</span><span>▍避坑锦囊</span>
@@ -1666,7 +1926,7 @@ function drawShareCard(ctx){
 
   // 三大特质
   g.font='700 24px sans-serif';
-  const tagY=596;
+  const tagY=588;
   const totalW=proto.tags.length*160;
   proto.tags.forEach((t,i)=>{
     const x=W/2-totalW/2+ i*160 + 80;
@@ -1676,41 +1936,42 @@ function drawShareCard(ctx){
     g.fillText(t, x, tagY);
   });
 
-  // 十二维小雷达（简化条形）——用相对刻度，保证任何分数下都能看出层次差异
+  // 十八维小条形 —— 三列排布，用相对刻度，保证任何分数下都能看出层次差异
   g.textAlign='left';
-  const bx=70, by=640, bw=W-140;
+  const bx=52, by=652, bw=W-104;
   const allVals=DIMS.map(d=>scoreList.find(s=>s.di===d.k).score);
   const vMin=Math.min(...allVals), vMax=Math.max(...allVals);
   const span=Math.max(1,vMax-vMin); // 该用户自身的分数跨度
-  g.fillStyle='rgba(246,241,231,.5)';g.font='700 20px sans-serif';
-  g.fillText('12 维人格底色', bx, by-16);
+  g.fillStyle='rgba(246,241,231,.5)';g.font='700 19px sans-serif';
+  g.fillText('18 维人格底色', bx, by-18);
+  const colW=bw/3;
   DIMS.forEach((d,i)=>{
-    const row=Math.floor(i/2), col=i%2;
-    const x=bx+col*(bw/2+10);
-    const y=by+16+row*32;
+    const row=Math.floor(i/3), col=i%3;
+    const x=bx+col*colW;
+    const y=by+row*31;
     const val=scoreList.find(s=>s.di===d.k).score;
-    const trackW=bw/2-70;
+    const trackW=colW-48;
     // 相对刻度：最低分留 22%，最高分打满，层次清晰
     const norm=(val-vMin)/span;
     const w=trackW*(0.22+0.78*norm);
     // 名
-    g.fillStyle='rgba(246,241,231,.72)';g.font='600 17px sans-serif';
-    g.fillText(d.n, x, y+11);
+    g.fillStyle='rgba(246,241,231,.72)';g.font='600 15px sans-serif';
+    g.fillText(d.n, x, y+9);
     // 轨道
     g.fillStyle='rgba(246,241,231,.12)';
-    roundRect(g,x+56,y+3,trackW,9,4);g.fill();
+    roundRect(g,x+40,y+2,trackW,8,4);g.fill();
     // 值
     g.fillStyle=d.color==='#4A5568'?'#9AA3B2':d.color;
-    roundRect(g,x+56,y+3,Math.max(6,w),9,4);g.fill();
+    roundRect(g,x+40,y+2,Math.max(5,w),8,4);g.fill();
   });
 
   // 共鸣值
   g.textAlign='center';
-  const ry=by+16+6*32+40;
+  const ry=by+6*31+34;
   g.fillStyle='rgba(246,241,231,.5)';g.font='700 19px sans-serif';
   g.fillText('灵魂共鸣值', W/2, ry);
-  g.fillStyle=paper;g.font='900 56px sans-serif';
-  g.fillText(resonance+'%', W/2, ry+58);
+  g.fillStyle=paper;g.font='900 52px sans-serif';
+  g.fillText(resonance+'%', W/2, ry+54);
 
   // 配方
   g.fillStyle='rgba(168,68,58,.95)';g.font='700 21px sans-serif';
