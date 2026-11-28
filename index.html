@@ -246,13 +246,13 @@ button:disabled{cursor:not-allowed}
 
 /* 配方 */
 .formula-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
-.fc-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.fc-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;margin-bottom:18px}
 .fc-word{
-  font-family:"Songti SC",serif;font-size:22px;font-weight:900;color:var(--ink);
-  padding:8px 18px;background:rgba(168,68,58,.09);border-radius:8px;
+  font-family:"Songti SC",serif;font-size:clamp(17px,4.6vw,21px);font-weight:900;color:var(--ink);
+  padding:8px 15px;background:rgba(168,68,58,.09);border-radius:8px;white-space:nowrap;
 }
 .fc-word.sub{background:rgba(27,42,65,.07)}
-.fc-plus{font-size:18px;color:var(--red);font-weight:900}
+.fc-plus{font-size:17px;color:var(--red);font-weight:900;flex-shrink:0}
 .fc-desc{font-size:14px;line-height:1.95;color:var(--ink2);font-family:"Songti SC",serif;text-align:center}
 .fc-desc b{color:var(--ink);font-weight:800}
 .fc-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
@@ -364,6 +364,9 @@ button:disabled{cursor:not-allowed}
   .hstat b{font-size:26px}
   .hp-grid{grid-template-columns:1fr}
   .home-notice,.home-theory,.home-proto{margin-top:0}
+  .home-notice{grid-column:1/-1;margin-top:34px}
+  .home-notice ul{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .home-notice li:nth-child(2){border-top:none}
   .home-foot{grid-column:1/-1}
 
   /* 答题页居中收窄 */
@@ -502,7 +505,7 @@ const DIMS = [
     fields:['教育','公益','医护','心理','艺术'],
     growth:'把赤诚留给值得的人。你可以继续相信世界，但要学会先看清，再交心。' },
 
-  { k:'B', n:'孤高', en:'PROUD', icon:'⛰️', color:'#4A5568',
+  { k:'B', n:'孤高', en:'PROUD', icon:'🗻', color:'#4A5568',
     short:'不肯低头的自我',
     desc:'你心里有一条很高的线，谁也不能替你降低。你宁可独自承受，也不肯为了一点好处弯腰。别人说你难相处，其实你只是不肯将就。',
     strengths:['意志坚定','不随波逐流','身上有骨头'],
@@ -510,7 +513,7 @@ const DIMS = [
     fields:['创作','研究','独立执业','评论','艺术'],
     growth:'孤高是你的铠甲，但也可能是你的牢。试着偶尔让人靠近一步，不会让你掉价。' },
 
-  { k:'C', n:'忍韧', en:'ENDURE', icon:'🪵', color:'#6B7280',
+  { k:'C', n:'忍韧', en:'ENDURE', icon:'🌳', color:'#6B7280',
     short:'承受，然后继续走',
     desc:'你扛得住。别人崩溃的时刻，你还能往前走一步。你不擅长诉苦，也不指望谁来救你，你知道时间会把事情慢慢磨平。',
     strengths:['抗压能力极强','长期主义者','越难越稳'],
@@ -534,7 +537,7 @@ const DIMS = [
     fields:['社会创新','教育','写作','NGO','产品愿景'],
     growth:'理想需要落地才不会被嘲笑。把大愿景切成这一周能做完的一件事，光才会照到地上。' },
 
-  { k:'F', n:'世故', en:'PRAGMA', icon:'♟️', color:'#7A6A55',
+  { k:'F', n:'世故', en:'PRAGMA', icon:'🎯', color:'#7A6A55',
     short:'懂规则，也懂人心',
     desc:'你不是不真诚，你只是更早看懂了游戏怎么玩。你知道什么话该在什么时候说，什么台阶该给谁。这让你在复杂的地方活得比谁都稳。',
     strengths:['人情练达','善于权衡','不轻易吃亏'],
@@ -558,7 +561,7 @@ const DIMS = [
     fields:['教育','疗愈','手作','自然相关','写作'],
     growth:'澄明不是不作为。你可以安静，但在该站出来的时候，请让人看见你的分量。' },
 
-  { k:'I', n:'叛逆', en:'REBEL', icon:'⚔️', color:'#8C3A3A',
+  { k:'I', n:'叛逆', en:'REBEL', icon:'💥', color:'#8C3A3A',
     short:'不认不该认的',
     desc:'你天生对"理所当然"过敏。别人说向来如此，你偏要问一句凭什么。你不是为了反对而反对，你只是不能忍受明明不对却装作看不见。',
     strengths:['敢说真话','不被规训','推动改变'],
@@ -566,7 +569,7 @@ const DIMS = [
     fields:['公益','媒体','法律','创业','评论'],
     growth:'叛逆要先有实力兜底。把不服气变成拿得出手的东西，你的反抗才有重量。' },
 
-  { k:'J', n:'慈悲', en:'MERCY', icon:'🫶', color:'#8A9A7B',
+  { k:'J', n:'慈悲', en:'MERCY', icon:'💗', color:'#8A9A7B',
     short:'看得见别人的苦',
     desc:'你有一种很难得的柔软：别人皱一下眉，你心里就跟着一沉。你愿意蹲下来陪一个陌生人，也愿意替不值得的人求一次情。',
     strengths:['共情力极强','愿意付出','能接住别人'],
@@ -582,7 +585,7 @@ const DIMS = [
     fields:['法律','科研','审计','工程','侦探式工作'],
     growth:'规则是工具，不是信仰。给意外留一点位置，你会发现世界比你想的更有趣。' },
 
-  { k:'L', n:'游荡', en:'WANDER', icon:'🧭', color:'#6B7F8C',
+  { k:'L', n:'游荡', en:'WANDER', icon:'⛵', color:'#6B7F8C',
     short:'一直在路上',
     desc:'你待不住。不是坐不住，而是心里总有一条更远的路在响。你享受出发本身，哪怕不知道终点在哪。安稳对你是牢笼，漂泊才是归处。',
     strengths:['适应力强','见多识广','心态开放'],
@@ -618,7 +621,7 @@ const PROTOS = {
     ],
     growth:'你的赤诚需要一层薄薄的边界。学会先看清再交心，你的善良才不会被消耗成委屈。' },
 
-  B:{ name:'希斯克利夫', en:'THE PROUD', icon:'⛰️',
+  B:{ name:'希斯克利夫', en:'THE PROUD', icon:'🗻',
     book:'《呼啸山庄》', author:'艾米莉·勃朗特',
     voice:'我可以一无所有，但不能让人看轻我一寸。',
     tags:['孤绝','不肯低头','爱恨分明'],
@@ -634,7 +637,7 @@ const PROTOS = {
     ],
     growth:'你的骄傲很贵，别用它挡住所有靠近。试着对一个人说一句"我其实也有点累"，那不是输。' },
 
-  C:{ name:'冉·阿让', en:'THE ENDURER', icon:'🪵',
+  C:{ name:'冉·阿让', en:'THE ENDURER', icon:'🌳',
     book:'《悲惨世界》', author:'雨果',
     voice:'我不喊疼。我只想再往前走一步，看看前面还有没有光。',
     tags:['扛得住','沉默的重负','向善而行'],
@@ -682,7 +685,7 @@ const PROTOS = {
     ],
     growth:'理想需要落地。把那个太大的愿景，切成这一周就能做完的一小步——光才会真的照到地上。' },
 
-  F:{ name:'于连', en:'THE STRATEGIST', icon:'♟️',
+  F:{ name:'于连', en:'THE STRATEGIST', icon:'🎯',
     book:'《红与黑》', author:'司汤达',
     voice:'我看得懂这盘棋，也知道自己该站在哪一格。',
     tags:['人情练达','审时度势','心有算计'],
@@ -730,7 +733,7 @@ const PROTOS = {
     ],
     growth:'澄明不是不作为。你可以安静，但该站出来的时候，请让人看见你的分量。' },
 
-  I:{ name:'狂人', en:'THE REBEL', icon:'⚔️',
+  I:{ name:'狂人', en:'THE REBEL', icon:'💥',
     book:'《狂人日记》', author:'鲁迅',
     voice:'你们都说这是天经地义，可我偏要问一句：凭什么？',
     tags:['看穿','不肯同流','一针见血'],
@@ -746,7 +749,7 @@ const PROTOS = {
     ],
     growth:'叛逆要先有实力兜底。把不服气变成拿得出手的东西，你的反抗才有重量。' },
 
-  J:{ name:'索尼娅', en:'THE MERCIFUL', icon:'🫶',
+  J:{ name:'索尼娅', en:'THE MERCIFUL', icon:'💗',
     book:'《罪与罚》', author:'陀思妥耶夫斯基',
     voice:'你跌得那么深，我不觉得你脏。我只是想陪你走一段。',
     tags:['柔软','接得住人','以善渡人'],
@@ -778,7 +781,7 @@ const PROTOS = {
     ],
     growth:'规则是工具，不是信仰。给意外留一点位置，你会发现世界比你想的更有趣。' },
 
-  L:{ name:'奥德修斯', en:'THE WANDERER', icon:'🧭',
+  L:{ name:'奥德修斯', en:'THE WANDERER', icon:'⛵',
     book:'《奥德赛》', author:'荷马',
     voice:'路还长着呢。至于终点在哪，等走到了再说。',
     tags:['在路上','见多识广','随遇而安'],
@@ -1194,7 +1197,7 @@ function renderLitResult(ctx){
           <span class="fc-plus">+</span>
           <span class="fc-word sub">${subDim.n}为肉</span>
         </div>
-        <p class="fc-desc">你的底色是<b>${proto.name}</b>那样的<b>${mainDim.n}</b>，而<b>${subProto.name}</b>的<b>${subDim.n}</b>给了你另一面。所以你不是单纯的${mainDim.n}，你会带着一点${subDim.n}的味道去做事——这让你的${proto.name}底色，比书里那个更复杂，也更像你。</p>
+        <p class="fc-desc">你的底色，是<b>${proto.name}</b>那样浓烈的<b>${mainDim.n}</b>；而<b>${subProto.name}</b>身上的<b>${subDim.n}</b>，又为你添了另一层质感。所以你不是书里那个纯粹的角色——你带着${subDim.n}去做事，比他更复杂，也因此更像一个真实的你。</p>
         <div class="fc-tags">
           <span class="fc-tag">${proto.icon} ${proto.name} · 主调</span>
           <span class="fc-tag soft">${subProto.icon} ${subProto.name} · 副调</span>
@@ -1633,10 +1636,19 @@ function drawShareCard(ctx){
   g.strokeStyle='rgba(246,241,231,.16)';g.lineWidth=1;
   g.beginPath();g.moveTo(120,434);g.lineTo(W-120,434);g.stroke();
 
-  // 引文（自动折行）
-  g.fillStyle='rgba(246,241,231,.9)';g.font='italic 600 27px "Songti SC",serif';
+  // 引文（自动折行，最多两行）
+  g.fillStyle='rgba(246,241,231,.9)';g.font='italic 600 25px "Songti SC",serif';
   g.textAlign='center';
-  wrapText(g,'「'+proto.voice+'」', W/2, 486, W-160, 40);
+  const voiceText='「'+proto.voice+'」';
+  // 超长引文先压缩字号，尽量两行内收
+  let fsize=25;
+  while(fsize>18){
+    g.font=`italic 600 ${fsize}px "Songti SC",serif`;
+    if(measureLines(g,voiceText,W-170).length<=2) break;
+    fsize-=1;
+  }
+  g.font=`italic 600 ${fsize}px "Songti SC",serif`;
+  wrapText(g,voiceText, W/2, 480, W-170, 38);
 
   // 三大特质
   g.font='700 24px sans-serif';
@@ -1650,9 +1662,12 @@ function drawShareCard(ctx){
     g.fillText(t, x, tagY);
   });
 
-  // 十二维小雷达（简化条形）
+  // 十二维小雷达（简化条形）——用相对刻度，保证任何分数下都能看出层次差异
   g.textAlign='left';
   const bx=70, by=640, bw=W-140;
+  const allVals=DIMS.map(d=>scoreList.find(s=>s.di===d.k).score);
+  const vMin=Math.min(...allVals), vMax=Math.max(...allVals);
+  const span=Math.max(1,vMax-vMin); // 该用户自身的分数跨度
   g.fillStyle='rgba(246,241,231,.5)';g.font='700 20px sans-serif';
   g.fillText('12 维人格底色', bx, by-16);
   DIMS.forEach((d,i)=>{
@@ -1660,13 +1675,16 @@ function drawShareCard(ctx){
     const x=bx+col*(bw/2+10);
     const y=by+16+row*32;
     const val=scoreList.find(s=>s.di===d.k).score;
-    const w=(bw/2-70)*(val/100);
+    const trackW=bw/2-70;
+    // 相对刻度：最低分留 22%，最高分打满，层次清晰
+    const norm=(val-vMin)/span;
+    const w=trackW*(0.22+0.78*norm);
     // 名
     g.fillStyle='rgba(246,241,231,.72)';g.font='600 17px sans-serif';
     g.fillText(d.n, x, y+11);
     // 轨道
     g.fillStyle='rgba(246,241,231,.12)';
-    roundRect(g,x+56,y+3,bw/2-70,9,4);g.fill();
+    roundRect(g,x+56,y+3,trackW,9,4);g.fill();
     // 值
     g.fillStyle=d.color==='#4A5568'?'#9AA3B2':d.color;
     roundRect(g,x+56,y+3,Math.max(6,w),9,4);g.fill();
@@ -1690,17 +1708,42 @@ function drawShareCard(ctx){
   g.textAlign='left';
 }
 
-function wrapText(g,text,x,y,maxW,lh){
+function measureLines(g,text,maxW){
   const chars=[...text];
-  let line='',ly=y;
-  for(const ch of chars){
+  const noLineStart='，。！？、；：」』）】》…—·';
+  let line='',lines=[];
+  for(let i=0;i<chars.length;i++){
+    const ch=chars[i];
     const test=line+ch;
     if(g.measureText(test).width>maxW && line){
-      g.fillText(line,x,ly);line=ch;ly+=lh;
+      if(noLineStart.includes(ch)){
+        // 避头标点：并入当前行（允许轻微超宽，避免标点孤立成行）
+        lines.push(line+ch);line='';
+      }else{
+        lines.push(line);line=ch;
+      }
     }else{line=test;}
   }
-  if(line)g.fillText(line,x,ly);
-  return ly;
+  if(line)lines.push(line);
+  // 收尾：若最后一行只有孤立的标点，把它并入上一行
+  if(lines.length>1){
+    const last=lines[lines.length-1];
+    if(last.length<=2 && [...last].every(c=>noLineStart.includes(c))){
+      lines[lines.length-2]+=last;
+      lines.pop();
+    }
+  }
+  return lines;
+}
+
+function wrapText(g,text,x,y,maxW,lh){
+  const lines=measureLines(g,text,maxW);
+  const prevAlign=g.textAlign;
+  g.textAlign='center';
+  let cy=y;
+  lines.forEach(l=>{g.fillText(l,x,cy);cy+=lh;});
+  g.textAlign=prevAlign;
+  return cy-lh;
 }
 
 /* ---------- 结果页事件 ---------- */
