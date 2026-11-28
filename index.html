@@ -71,19 +71,19 @@ button:disabled{cursor:not-allowed}
 .hstat span{display:block;font-size:11px;color:var(--mute);margin-top:5px;font-weight:600}
 .hstat:nth-child(2) b{color:var(--red)}
 .btn-primary{
-  display:block;width:100%;
+  display:block;width:100%;max-width:300px;margin:0 auto;
   background:var(--ink);color:var(--paper);
-  font-size:17.5px;font-weight:800;letter-spacing:.1em;
-  padding:19px;border-radius:4px;
+  font-size:15.5px;font-weight:700;letter-spacing:.1em;
+  padding:14px 22px;border-radius:4px;
   transition:transform .16s,box-shadow .16s;
-  box-shadow:0 14px 28px -16px rgba(27,42,65,.75);
+  box-shadow:0 12px 24px -14px rgba(27,42,65,.65);
 }
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(27,42,65,.85)}
 .btn-primary:active{transform:translateY(0)}
 .home-hint{text-align:center;font-size:12px;color:var(--mute);margin-top:16px;letter-spacing:.05em}
 .home-foot{text-align:center;font-size:11px;color:var(--mute);padding:30px 0 8px;letter-spacing:.05em}
 .home-notice{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--rm);padding:18px 18px 6px}
-.home-notice h4{font-size:13.5px;font-weight:900;margin-bottom:4px;color:var(--ink)}
+.home-notice h4{font-size:13.5px;font-weight:900;margin-bottom:4px;color:var(--ink);text-align:center}
 .home-notice ul{list-style:none;margin-top:8px}
 .home-notice li{display:flex;gap:9px;padding:9px 0;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3);line-height:1.7}
 .home-notice li:first-child{border-top:none}
@@ -114,7 +114,7 @@ button:disabled{cursor:not-allowed}
 }
 .q-text{
   font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
-  font-size:clamp(17px,4.3vw,21px);font-weight:700;
+  font-size:clamp(16px,4vw,18.5px);font-weight:700;
   line-height:1.75;letter-spacing:.01em;color:var(--ink);margin-bottom:10px;
 }
 .q-hint{font-size:12.5px;color:var(--mute);margin-bottom:20px}
@@ -363,14 +363,14 @@ button:disabled{cursor:not-allowed}
   /* 首页：单栏居中收窄 */
   #p0{justify-content:center}
   #p0 .home-inner{max-width:720px;display:flex;flex-direction:column;align-items:center}
-  .home-top,.home-lead,.home-stats,.btn-primary,.home-hint{text-align:left;width:100%}
+  .home-top,.home-lead,.home-stats,.btn-primary,.home-hint{text-align:center;width:100%}
   .home-brand{font-size:68px}
   .home-sub{font-size:23px}
-  .home-line{margin:0 0 30px}
-  .home-lead{font-size:18px;margin-bottom:36px}
-  .home-stats{max-width:520px}
-  .btn-primary{max-width:520px}
-  .home-hint{max-width:520px}
+  .home-line{margin:0 auto 30px}
+  .home-lead{font-size:17px;margin-bottom:36px}
+  .home-stats{max-width:440px}
+  .btn-primary{max-width:330px}
+  .home-hint{max-width:330px}
   .hstat b{font-size:26px}
   .home-notice{width:100%}
   .home-notice ul{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
@@ -380,7 +380,7 @@ button:disabled{cursor:not-allowed}
   /* 答题页居中收窄 */
   #p1 .wrap{max-width:760px}
   .q-body{padding-top:40px}
-  .q-text{font-size:25px}
+  .q-text{font-size:20px}
   .opt{font-size:15.5px;padding:17px 18px}
 
   /* 结果页加宽 + 多列 */
