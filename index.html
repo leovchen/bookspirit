@@ -1628,7 +1628,25 @@ const MOTIF = {
   spear:()=>`<path d="M186 300 L262 178" stroke="rgba(196,168,110,.55)" stroke-width="3.4" stroke-linecap="round"/>
     <path d="M262 178 l10-16 -4 20z" fill="rgba(196,168,110,.7)"/>`,
   cross:()=>`<g stroke="rgba(246,241,231,.30)" stroke-width="3" fill="none" stroke-linecap="round">
-      <path d="M50 172 V224 M36 190 h28"/></g>`
+      <path d="M50 172 V224 M36 190 h28"/></g>`,
+  rose:()=>`<g stroke="rgba(196,120,132,.55)" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M40 330 q6-46 4-76"/></g>
+    <g fill="rgba(196,120,132,.38)"><circle cx="44" cy="238" r="13"/>
+      <path d="M44 225 q12-12 20 2 q-12 10-20-2z"/></g>`,
+  book:()=>`<g fill="rgba(246,241,231,.14)" stroke="rgba(246,241,231,.42)" stroke-width="2">
+      <path d="M34 268 h84 v46 h-84z"/><path d="M76 268 v46"/></g>
+    <g fill="rgba(232,196,122,.45)"><path d="M44 280 h22 v2 h-22z"/><path d="M88 280 h20 v2 h-20z"/></g>`,
+  eye:()=>`<g fill="none" stroke="rgba(246,241,231,.5)" stroke-width="3">
+      <path d="M196 196 q54-42 108 0 q-54 42-108 0z"/><circle cx="250" cy="196" r="12" fill="rgba(196,120,90,.5)"/></g>`,
+  skull:()=>`<g fill="rgba(246,241,231,.18)" stroke="rgba(246,241,231,.45)" stroke-width="2">
+      <path d="M222 180 q28-24 56 0 q14 14 8 34 q-4 12-14 16 v18 h-44 v-18 q-10-4-14-16 q-6-20 8-34z"/>
+      <circle cx="238" cy="210" r="6" fill="rgba(246,241,231,.6)"/><circle cx="262" cy="210" r="6" fill="rgba(246,241,231,.6)"/></g>`,
+  greenlight:()=>`<g fill="rgba(120,196,150,.45)"><circle cx="250" cy="120" r="10"/></g>
+    <circle cx="250" cy="120" r="30" fill="url(#pg2)" opacity=".5"/>
+    <g stroke="rgba(246,241,231,.3)" stroke-width="2" fill="none"><path d="M250 130 V330"/></g>`,
+  palette:()=>`<g fill="rgba(246,241,231,.12)" stroke="rgba(246,241,231,.42)" stroke-width="2.4">
+      <path d="M228 238 q34-30 66 4 q18 22-8 40 q-18 12-28-4 q-8-12-22-2 q-18 12-24-10 q-4-14 16-28z"/></g>
+    <g fill="rgba(196,120,90,.5)"><circle cx="244" cy="252" r="5"/><circle cx="266" cy="246" r="5"/><circle cx="264" cy="274" r="5"/></g>`
 };
 
 /* ---------- 24 张画像 ---------- */
@@ -1647,12 +1665,12 @@ const PORTRAIT_FIG = {
       motifs:['stairs'] },
   G:{ pose:{ hipY:208, neckY:114, torsoDx:-12, armL:-72, armR:36, armLen:58, legL:22, legR:-20 },
       motifs:['flame'] },
-  H:{ pose:{ hipY:246, neckY:180, armL:16, armR:-16, armLen:44, legLen:62, legL:62, legR:-20, headDy:2 },
-      motifs:['water','boat'] },
+  H:{ pose:{ hipY:252, neckY:196, armL:22, armR:-22, armLen:40, legLen:52, legL:46, legR:-18, headDy:4 },
+      motifs:['stars','rose'] },
   I:{ pose:{ hipY:212, neckY:118, armL:-84, armR:84, armLen:54, legL:18, legR:-18, headDy:-8, headDx:2 },
-      motifs:['wall'] },
+      motifs:['door','stone'] },
   J:{ pose:{ hipY:238, neckY:198, torsoDx:-6, armL:-12, armR:10, armLen:44, legLen:64, legL:46, legR:-30, headDy:10 },
-      motifs:['candle','cross'] },
+      motifs:['book','candle'] },
   K:{ pose:{ hipY:212, neckY:116, armL:10, armR:-30, armLen:52, legL:8, legR:-8, headDx:-4 },
       motifs:['grid','lens'] },
   L:{ pose:{ hipY:206, neckY:110, torsoDx:8, armL:-30, armR:-96, armLen:56, legL:-22, legR:16, headDx:-4 },
@@ -1668,7 +1686,19 @@ const PORTRAIT_FIG = {
   Q:{ pose:{ hipY:210, neckY:114, torsoDx:-12, armL:-42, armR:-30, armLen:58, legL:22, legR:-20 },
       motifs:['fishbone','sea'] },
   R:{ pose:{ hipY:202, neckY:104, torsoDx:16, armL:-52, armR:70, armLen:56, legL:-30, legR:24, headDx:8 },
-      motifs:['windmill','spear'] }
+      motifs:['windmill','spear'] },
+  S:{ pose:{ hipY:210, neckY:112, torsoDx:-6, armL:-20, armR:18, armLen:52, legL:10, legR:-10, headDy:2 },
+      motifs:['skull','moon'] },
+  T:{ pose:{ hipY:214, neckY:118, armL:12, armR:-16, armLen:48, legL:8, legR:-8, headDx:2 },
+      motifs:['eye','book'] },
+  U:{ pose:{ hipY:248, neckY:180, armL:14, armR:-14, armLen:44, legLen:60, legL:52, legR:-16, headDy:4 },
+      motifs:['water','sun'] },
+  V:{ pose:{ hipY:208, neckY:114, torsoDx:-10, armL:-64, armR:30, armLen:54, legL:18, legR:-18, headDy:2 },
+      motifs:['flame','sea'] },
+  W:{ pose:{ hipY:204, neckY:108, torsoDx:8, armL:-10, armR:-118, armLen:58, legL:10, legR:-12, headDy:-4 },
+      motifs:['greenlight','stars'] },
+  X:{ pose:{ hipY:206, neckY:112, torsoDx:-14, armL:-48, armR:56, armLen:56, legL:16, legR:-14, headDy:2 },
+      motifs:['palette','flame'] }
 };
 
 function portraitSVG(key){
@@ -1676,7 +1706,28 @@ function portraitSVG(key){
   if(typeof PORTRAIT_IMG!=='undefined' && PORTRAIT_IMG[key]){
     return `<img class="portrait-img" src="${PORTRAIT_IMG[key]}" alt="">`;
   }
-  // 无插画时用「印章式」兜底：环形微光 + 大字字形 + 竖排英文，风格统一不显缺图
+  // 无 AI 插画时用参数化线描剪影：人物姿态 + 象征物，风格统一
+  const cfg = PORTRAIT_FIG[key];
+  if(cfg){
+    const motif = cfg.motifs.map(m => (MOTIF[m] ? MOTIF[m]() : '')).join('');
+    return `<svg viewBox="0 0 300 360" class="portrait-svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="pg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(168,68,58,.42)"/>
+          <stop offset="60%" stop-color="rgba(168,68,58,.14)"/>
+          <stop offset="100%" stop-color="rgba(168,68,58,0)"/>
+        </radialGradient>
+        <radialGradient id="pg2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(232,196,122,.55)"/>
+          <stop offset="100%" stop-color="rgba(232,196,122,0)"/>
+        </radialGradient>
+      </defs>
+      ${figGlow(150,196,150,.9)}
+      ${motif}
+      ${figBody(cfg.pose)}
+    </svg>`;
+  }
+  // 极端兜底：印章式字形
   const p0 = (typeof PROTOS!=='undefined' && PROTOS[key]) ? PROTOS[key] : null;
   const d0 = (typeof DIMS!=='undefined') ? DIMS.find(d=>d.k===key) : null;
   if(p0){
@@ -1699,25 +1750,7 @@ function portraitSVG(key){
             letter-spacing="2.6" fill="rgba(246,241,231,.32)">${en}</text>
     </svg>`;
   }
-  const cfg = PORTRAIT_FIG[key];
-  if(!cfg) return '';
-  const motif = cfg.motifs.map(m => (MOTIF[m] ? MOTIF[m]() : '')).join('');
-  return `<svg viewBox="0 0 300 360" class="portrait-svg" aria-hidden="true">
-    <defs>
-      <radialGradient id="pg" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="rgba(168,68,58,.42)"/>
-        <stop offset="60%" stop-color="rgba(168,68,58,.14)"/>
-        <stop offset="100%" stop-color="rgba(168,68,58,0)"/>
-      </radialGradient>
-      <radialGradient id="pg2" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="rgba(232,196,122,.55)"/>
-        <stop offset="100%" stop-color="rgba(232,196,122,0)"/>
-      </radialGradient>
-    </defs>
-    ${figGlow(150,196,150,.9)}
-    ${motif}
-    ${figBody(cfg.pose)}
-  </svg>`;
+  return '';
 }
 /* ===== 06-portrait-data.js ===== */
 /* ============================================================
