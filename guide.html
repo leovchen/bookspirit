@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书灵 · 12型文学原型：灵魂暗面与现世生存指南</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B2A41'/%3E%3Cpath d='M20 14h18a6 6 0 016 6v30l-15-8-15 8V20a6 6 0 016-6z' fill='%23F6F1E7'/%3E%3Ccircle cx='29' cy='28' r='4' fill='%23A8443A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1B2A41; --ink2:#34435A; --ink3:#5F5749; --mute:#9A917E;
+  --red:#A8443A; --red-d:#8C332B;
+  --paper:#F6F1E7; --paper2:#EFE8D9; --card:#FFFDF7;
+  --line:#E2D9C4; --line2:#D4C8AE;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+  background:var(--paper);color:var(--ink);
+  font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(168,68,58,.2)}
+
+/* ===== 封面 ===== */
+.cover{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:60px 28px;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#1B2A41,#22324C 55%,#1B2A41);
+  color:var(--paper);
+}
+.cover::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 78% 18%,rgba(168,68,58,.32),transparent 45%),
+             radial-gradient(circle at 18% 88%,rgba(168,68,58,.18),transparent 42%);
+}
+.cover-in{position:relative;z-index:1;max-width:620px}
+.cv-arch{font-size:11px;font-weight:800;letter-spacing:.4em;color:rgba(246,241,231,.55);margin-bottom:28px}
+.cv-title{
+  font-size:clamp(32px,6.2vw,52px);font-weight:900;line-height:1.28;
+  letter-spacing:.04em;margin-bottom:10px;
+}
+.cv-title em{font-style:normal;color:#D9BBA6;display:block;font-size:.62em;letter-spacing:.16em;margin-top:14px;font-weight:700}
+.cv-line{width:52px;height:2px;background:var(--red);margin:34px auto;opacity:.85}
+.cv-sub{font-size:15px;line-height:2.1;color:rgba(246,241,231,.78);margin-bottom:44px}
+.cv-sub b{color:#F6F1E7;font-weight:800}
+.cv-meta{font-size:12px;color:rgba(246,241,231,.42);letter-spacing:.1em;line-height:2}
+.cv-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:1;
+  font-size:11px;color:rgba(246,241,231,.4);letter-spacing:.2em;animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+/* ===== 卷首语 ===== */
+.wrap{max-width:720px;margin:0 auto;padding:0 26px}
+.preface{padding:72px 0 56px}
+.preface h2{
+  font-size:24px;font-weight:900;margin-bottom:26px;
+  display:flex;align-items:center;gap:12px;
+}
+.preface h2::before{content:"";width:4px;height:24px;background:var(--red);border-radius:2px}
+.preface p{font-size:16px;line-height:2.1;color:var(--ink2);margin-bottom:20px;text-indent:2em}
+.preface p.no-indent{text-indent:0}
+.preface p b{color:var(--red);font-weight:800}
+.preface .quote{
+  border-left:3px solid var(--red);background:rgba(168,68,58,.05);
+  padding:20px 22px;margin:28px 0;border-radius:0 10px 10px 0;
+  font-size:15.5px;line-height:2.05;color:var(--ink2);
+}
+
+/* ===== 目录 ===== */
+.toc{padding:0 0 60px}
+.toc h2{font-size:20px;font-weight:900;margin-bottom:22px;letter-spacing:.06em}
+.toc-list{list-style:none;border-top:1px solid var(--line)}
+.toc-list li{border-bottom:1px solid var(--line)}
+.toc-list a{
+  display:flex;align-items:center;gap:14px;padding:15px 4px;
+  text-decoration:none;color:var(--ink);transition:background .15s;
+}
+.toc-list a:hover{background:rgba(168,68,58,.04)}
+.toc-no{font-size:13px;font-weight:900;color:var(--line2);flex-shrink:0;font-variant-numeric:tabular-nums}
+.toc-ic{font-size:18px;flex-shrink:0}
+.toc-name{font-size:16px;font-weight:800;flex-shrink:0}
+.toc-dim{font-size:11.5px;color:var(--mute);font-weight:700;margin-left:auto;flex-shrink:0}
+
+/* ===== 章节 ===== */
+.chapter{padding:14px 0 6px;margin-top:20px}
+.ch-kicker{font-size:10.5px;font-weight:900;letter-spacing:.24em;color:var(--red);margin-bottom:8px}
+.ch-title{font-size:19px;font-weight:900;line-height:1.6;color:var(--ink)}
+.ch-desc{font-size:14px;color:var(--ink3);line-height:1.95;margin-top:10px;padding-left:14px;border-left:2px solid var(--line2)}
+
+/* ===== 原型卡 ===== */
+.proto-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:30px 28px;margin:26px 0 34px;box-shadow:0 14px 34px -26px rgba(27,42,65,.3);
+  scroll-margin-top:20px;
+}
+.pc-head{display:flex;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.pc-icon-txt{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  font-size:27px;flex-shrink:0;background:rgba(168,68,58,.1);
+}
+.pc-ht{flex:1;min-width:0}
+.pc-no{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--red);margin-bottom:5px}
+.pc-name{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:.02em}
+.pc-cord{font-size:12.5px;color:var(--mute);font-weight:700;margin-top:7px;letter-spacing:.03em}
+.pc-dim-tag{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  background:rgba(168,68,58,.1);color:var(--red);padding:4px 11px;border-radius:100px;
+  margin-top:10px;
+}
+.pc-voice{
+  font-size:15px;line-height:2;color:var(--ink3);font-style:italic;
+  padding:0 0 22px;border-bottom:1px dashed var(--line);margin-bottom:24px;
+}
+
+/* 区块 */
+.blk{margin-bottom:26px}
+.blk:last-child{margin-bottom:0}
+.blk-h{
+  display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:900;
+  color:var(--ink);margin-bottom:12px;
+}
+.blk-h .bh-mark{
+  width:22px;height:22px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;font-weight:900;flex-shrink:0;
+  background:var(--ink);color:var(--paper);
+}
+.blk.shadow .bh-mark{background:var(--ink)}
+.blk.shadow .blk-h{color:var(--red-d)}
+.blk p{font-size:15px;line-height:2.05;color:var(--ink2);text-indent:2em}
+.blk p.no-indent{text-indent:0}
+
+/* 羁绊双栏 */
+.bond-grid{display:flex;flex-direction:column;gap:12px}
+.bond{display:flex;gap:13px;padding:16px 18px;border-radius:13px;background:var(--paper)}
+.bond.attract{background:rgba(168,68,58,.055);border-left:3px solid var(--red)}
+.bond.enemy{background:rgba(27,42,65,.045);border-left:3px solid var(--ink3)}
+.bond-ic{font-size:19px;flex-shrink:0;line-height:1.6}
+.bond-b{flex:1;min-width:0}
+.bond-t{font-size:12.5px;font-weight:900;letter-spacing:.06em;margin-bottom:6px}
+.bond.attract .bond-t{color:var(--red)}
+.bond.enemy .bond-t{color:var(--ink2)}
+.bond-b p{font-size:14px;line-height:1.95;color:var(--ink2);text-indent:0}
+
+/* 搞钱 */
+.career-box{background:rgba(168,68,58,.045);border:1px solid rgba(168,68,58,.14);border-radius:13px;padding:18px 20px}
+.career-box p{font-size:14.5px;line-height:2;color:var(--ink2);text-indent:0;margin-bottom:14px}
+.career-box p:last-child{margin-bottom:0}
+.career-box .c-label{
+  display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;
+  color:#fff;background:var(--red);padding:3px 9px;border-radius:5px;margin-right:8px;
+}
+.career-box .c-label.alt{background:var(--ink)}
+
+/* 避坑 */
+.avoid-list{list-style:none;counter-reset:av}
+.avoid-list li{
+  display:flex;gap:13px;padding:14px 0;border-bottom:1px dashed var(--line);
+  counter-increment:av;
+}
+.avoid-list li:last-child{border-bottom:none;padding-bottom:0}
+.avoid-list li::before{
+  content:counter(av);flex-shrink:0;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;
+  background:var(--red);color:#fff;margin-top:5px;
+}
+.avoid-t{font-size:14px;line-height:1.95;color:var(--ink2)}
+.avoid-t b{color:var(--ink);font-weight:900}
+
+/* 结语 */
+.epilogue{
+  background:linear-gradient(165deg,#22324C,#1B2A41);color:var(--paper);
+  border-radius:20px;padding:44px 34px;margin:50px 0 40px;position:relative;overflow:hidden;
+}
+.epilogue::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 88% 12%,rgba(168,68,58,.26),transparent 48%)}
+.epilogue h2{font-size:23px;font-weight:900;margin-bottom:22px;position:relative;z-index:1;letter-spacing:.04em}
+.epilogue p{font-size:15.5px;line-height:2.2;color:rgba(246,241,231,.88);margin-bottom:18px;position:relative;z-index:1;text-indent:2em}
+.epilogue p:last-child{margin-bottom:0}
+.epilogue p b{color:#D9BBA6;font-weight:800}
+
+/* 页脚 */
+.foot{text-align:center;font-size:12px;color:var(--mute);padding:30px 0 56px;line-height:2}
+
+/* 返回顶部 */
+.totop{
+  position:fixed;right:20px;bottom:78px;width:44px;height:44px;border-radius:50%;
+  background:var(--ink);color:var(--paper);display:grid;place-items:center;
+  font-size:17px;cursor:pointer;box-shadow:0 10px 26px -12px rgba(27,42,65,.7);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:50;border:none;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+
+/* 打印按钮 */
+.print-btn{
+  position:fixed;right:20px;bottom:22px;width:44px;height:44px;border-radius:50%;
+  background:var(--red);color:#fff;display:grid;place-items:center;
+  font-size:17px;cursor:pointer;border:none;
+  box-shadow:0 10px 26px -12px rgba(168,68,58,.8);z-index:50;
+}
+.print-btn:hover{background:var(--red-d)}
+
+/* ===== 打印 ===== */
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.8}
+  .cover{min-height:auto;page-break-after:always;padding:120px 40px;background:#1B2A41!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .totop,.print-btn,.cv-scroll{display:none!important}
+  .proto-card{page-break-inside:avoid;box-shadow:none;border:1px solid #ddd;margin:18px 0}
+  .epilogue{-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}
+  .wrap{max-width:none;padding:0}
+  .chapter{page-break-before:auto;page-break-after:avoid}
+  .blk{page-break-inside:avoid}
+  .bond{page-break-inside:avoid}
+  .avoid-list li{page-break-inside:avoid}
+  .pc-head{page-break-after:avoid}
+  a{color:inherit;text-decoration:none}
+  @page{margin:18mm 16mm}
+}
+
+/* 移动端 */
+@media(max-width:560px){
+  .wrap{padding:0 20px}
+  .preface{padding:52px 0 40px}
+  .preface p{font-size:15px}
+  .proto-card{padding:24px 20px;border-radius:16px}
+  .pc-name{font-size:23px}
+  .pc-icon-txt{width:46px;height:46px;font-size:24px}
+  .epilogue{padding:34px 24px}
+  .epilogue h2{font-size:20px}
+  .epilogue p{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section class="cover">
+  <div class="cover-in">
+    <div class="cv-arch">BOOK SPIRIT · DEEP GUIDE</div>
+    <h1 class="cv-title">12 型文学原型<em>灵魂暗面 · 现世生存指南</em></h1>
+    <div class="cv-line"></div>
+    <div class="cv-sub">
+      测试只告诉了你<strong>20%</strong>的自己。<br>
+      剩下的 <b>80%</b>——你不敢承认的暗面、<br>
+      你宿命般的天敌与同频者、<br>
+      以及怎么带着这具不完美的灵魂，<br>
+      在世上一寸一寸地走下去。
+    </div>
+    <div class="cv-meta">
+      书灵 · 文学名著人物测试 · 延伸读物<br>
+      共 12 位原型 · 6 大维度 · 全文原创
+    </div>
+  </div>
+  <div class="cv-scroll">向下翻阅 ↓</div>
+</section>
+
+<div class="wrap">
+
+  <!-- 卷首语 -->
+  <section class="preface">
+    <h2>卷首语</h2>
+    <p>你在测试里得到的那个人物，只是你的<b>一帧肖像</b>。它告诉你"你像谁"，却说不清"你为什么会痛、会躲、会在深夜忽然觉得空"。</p>
+    <p>这份指南，写的就是那说不清的部分。</p>
+    <p>我们每个人身上，都有一块不肯示人的地方——那是你的<b>暗面</b>。它不是缺陷，而是你为了活下去，长出来的一层壳。你越想把它藏起来，它越在暗处牵着你走。真正的自由，不是把壳敲碎，而是<b>看清它、认领它，然后带着它往前走</b>。</p>
+    <div class="quote">
+      不要急着修补你的软肋。<br>
+      先看清楚，它是怎么长出来的——<br>
+      然后，把它磨成你最锋利的那件武器。
+    </div>
+    <p>接下来的十二章，每一章是一位原型。你会读到他的暗面、他会被谁吸引、又会被谁消耗；他适合在哪儿发光、钱会从哪里漏走；以及三条<b>现世生存法则</b>。</p>
+    <p class="no-indent">不必顺序读。找到你自己，或者你正在意的那个人，从那一章开始。</p>
+  </section>
+
+  <!-- 目录 -->
+  <section class="toc">
+    <h2>目录</h2>
+    <ol class="toc-list" id="tocList"></ol>
+  </section>
+
+  <!-- 章节与原型（动态生成） -->
+  <div id="chapters"></div>
+
+  <!-- 结语 -->
+  <section class="epilogue">
+    <h2>结语：你的软肋，就是你的武器</h2>
+    <p>这十二种文学底色，没有一种是完美的。</p>
+    <p>每一个在现实里让你难受的特质——你的过度敏感、你的孤僻、你的玩世不恭、你的不肯低头、你的四处漂泊——在本质上，都是你为了保护自己不被世界磨平，而长出来的一层壳。</p>
+    <p>不要急着把自己"修好"，去迎合所谓的正常。这个世界已经有太多情绪稳定、滴水不漏的"正常人"了，不缺你一个。</p>
+    <p>你要做的，是<b>认领你的暗面，绕开你的天敌，找到同频的人</b>，然后带着你那点不可救药的骄傲与柔软，在这个粗糙的世上，认认真真地，再活一次。</p>
+    <p>—— 书灵</p>
+  </section>
+
+  <div class="foot">
+    书灵 · 12型文学原型深度指南<br>
+    人格是流动的，这份指南是镜子，不是判决书。
+  </div>
+</div>
+
+<button class="print-btn" id="printBtn" title="打印 / 存为 PDF">⎙</button>
+<button class="totop" id="toTop" title="回到顶部">↑</button>
+
+<script>
+/* ============================================================
+   书灵 · 核心数据
+   12 个文学人格维度 / 5 级分层 / 12 位名著人物原型
+   全部原创撰写；人物取自公版名著，人物自白为据原著精神原创，不引用原文
+   ============================================================ */
+
+const DIMS = [
+  { k:'A', n:'赤诚', en:'SINCERE', icon:'🌱', color:'#A8443A',
+    short:'不设防地相信与爱',
+    desc:'你身上有一种罕见的"不设防"。你愿意先把真心交出去，相信别人也相信好事会发生。这份坦荡不是天真，而是你主动选择的活法。',
+    strengths:['让人卸下防备','真诚到有感染力','心里没有弯绕'],
+    blindspots:['容易被人利用','受了伤也不改口'],
+    fields:['教育','公益','医护','心理','艺术'],
+    growth:'把赤诚留给值得的人。你可以继续相信世界，但要学会先看清，再交心。' },
+
+  { k:'B', n:'孤高', en:'PROUD', icon:'🗻', color:'#4A5568',
+    short:'不肯低头的自我',
+    desc:'你心里有一条很高的线，谁也不能替你降低。你宁可独自承受，也不肯为了一点好处弯腰。别人说你难相处，其实你只是不肯将就。',
+    strengths:['意志坚定','不随波逐流','身上有骨头'],
+    blindspots:['容易把自己关起来','不肯示弱而错过帮助'],
+    fields:['创作','研究','独立执业','评论','艺术'],
+    growth:'孤高是你的铠甲，但也可能是你的牢。试着偶尔让人靠近一步，不会让你掉价。' },
+
+  { k:'C', n:'忍韧', en:'ENDURE', icon:'🌳', color:'#6B7280',
+    short:'承受，然后继续走',
+    desc:'你扛得住。别人崩溃的时刻，你还能往前走一步。你不擅长诉苦，也不指望谁来救你，你知道时间会把事情慢慢磨平。',
+    strengths:['抗压能力极强','长期主义者','越难越稳'],
+    blindspots:['习惯性硬撑','把需要帮助当成软弱'],
+    fields:['医疗','工程','公共事务','家庭支柱','运营'],
+    growth:'忍韧不等于独自扛。学会开口求助，你会发现很多路本可以走得更轻。' },
+
+  { k:'D', n:'机锋', en:'WIT', icon:'⚡', color:'#B08D57',
+    short:'脑子转得快、看得透',
+    desc:'你的反应快得像本能。一句话里的破绽、一场局里的门道，你一眼就看穿。你说话常带一点机锋，让人又爱又怕。',
+    strengths:['洞察力尖锐','反应机敏','擅长破局'],
+    blindspots:['话太快要伤人','看透之后容易轻视'],
+    fields:['谈判','媒体','投资','律师','策划'],
+    growth:'把机锋用在解决问题上，而不是赢下对话。留三分余地，你的聪明会更值钱。' },
+
+  { k:'E', n:'理想', en:'IDEAL', icon:'🌙', color:'#5B6B8C',
+    short:'为看不见的东西奔跑',
+    desc:'你心里始终有一个"应该更好的世界"。别人劝你务实，你知道那也没错，可你就是放不下心里那点光。你愿意为一件不一定成功的事押上自己。',
+    strengths:['方向感强','能点燃别人','不被眼前收买'],
+    blindspots:['容易与现实脱节','对身边人要求过高'],
+    fields:['社会创新','教育','写作','NGO','产品愿景'],
+    growth:'理想需要落地才不会被嘲笑。把大愿景切成这一周能做完的一件事，光才会照到地上。' },
+
+  { k:'F', n:'世故', en:'PRAGMA', icon:'🎯', color:'#7A6A55',
+    short:'懂规则，也懂人心',
+    desc:'你不是不真诚，你只是更早看懂了游戏怎么玩。你知道什么话该在什么时候说，什么台阶该给谁。这让你在复杂的地方活得比谁都稳。',
+    strengths:['人情练达','善于权衡','不轻易吃亏'],
+    blindspots:['容易被人觉得算计','真心话说不出口'],
+    fields:['商务','政商','管理','销售','资源整合'],
+    growth:'世故是本事，但别让它糊住你的底色。偶尔说一句不划算的真心话，你会更轻松。' },
+
+  { k:'G', n:'炽情', en:'PASSION', icon:'🔥', color:'#C1443B',
+    short:'爱恨都到极致',
+    desc:'你要么不动心，动了就是全部。你的爱浓烈、你的恨也干脆。你受不了温吞，宁可在烈火里痛快，也不要在温水里慢慢耗。',
+    strengths:['情感浓度极高','敢爱敢恨','活得痛快'],
+    blindspots:['容易走极端','伤人也伤自己'],
+    fields:['表演','音乐','创作','销售','创业'],
+    growth:'炽情是你的燃料，但火要有炉子。给情绪一个出口，而不是让它烧掉你珍惜的东西。' },
+
+  { k:'H', n:'澄明', en:'CLARITY', icon:'💧', color:'#5E8C8A',
+    short:'心里干净，看得简单',
+    desc:'别人把日子过成一团麻，你却能从中看见最朴素的那根线。你不争不抢，也不太算计，可你活得比很多人都明白。',
+    strengths:['心性通透','不内耗','给人安定感'],
+    blindspots:['容易显得不上进','对复杂局面回避'],
+    fields:['教育','疗愈','手作','自然相关','写作'],
+    growth:'澄明不是不作为。你可以安静，但在该站出来的时候，请让人看见你的分量。' },
+
+  { k:'I', n:'叛逆', en:'REBEL', icon:'💥', color:'#8C3A3A',
+    short:'不认不该认的',
+    desc:'你天生对"理所当然"过敏。别人说向来如此，你偏要问一句凭什么。你不是为了反对而反对，你只是不能忍受明明不对却装作看不见。',
+    strengths:['敢说真话','不被规训','推动改变'],
+    blindspots:['容易四处树敌','为反抗而反抗'],
+    fields:['公益','媒体','法律','创业','评论'],
+    growth:'叛逆要先有实力兜底。把不服气变成拿得出手的东西，你的反抗才有重量。' },
+
+  { k:'J', n:'慈悲', en:'MERCY', icon:'💗', color:'#8A9A7B',
+    short:'看得见别人的苦',
+    desc:'你有一种很难得的柔软：别人皱一下眉，你心里就跟着一沉。你愿意蹲下来陪一个陌生人，也愿意替不值得的人求一次情。',
+    strengths:['共情力极强','愿意付出','能接住别人'],
+    blindspots:['容易透支自己','分不清同情与责任'],
+    fields:['医护','社工','教育','公益','心理'],
+    growth:'慈悲要留一份给自己。你不能一直做那个往外给的人，也要允许自己被照顾。' },
+
+  { k:'K', n:'守序', en:'ORDER', icon:'📐', color:'#3F5B7A',
+    short:'相信条理与规则',
+    desc:'你在混乱里会本能地去找结构。一件事要有因果、要能复盘、要说得清，你才安心。别人嫌你较真，可最后收拾残局的往往是你。',
+    strengths:['逻辑严整','可靠可托','善于还原真相'],
+    blindspots:['容不下模糊与意外','容易过度控制'],
+    fields:['法律','科研','审计','工程','侦探式工作'],
+    growth:'规则是工具，不是信仰。给意外留一点位置，你会发现世界比你想的更有趣。' },
+
+  { k:'L', n:'游荡', en:'WANDER', icon:'⛵', color:'#6B7F8C',
+    short:'一直在路上',
+    desc:'你待不住。不是坐不住，而是心里总有一条更远的路在响。你享受出发本身，哪怕不知道终点在哪。安稳对你是牢笼，漂泊才是归处。',
+    strengths:['适应力强','见多识广','心态开放'],
+    blindspots:['难以扎根','承诺说得轻'],
+    fields:['旅行','自由职业','跨文化','探险','内容'],
+    growth:'游荡也要有锚。给心留一个可以回去的地方，走得再远都不会空。' }
+];
+
+/* 5 级分层：比二分的 MBTI 更细腻 */
+const LEVELS = [
+  { min:88, tag:'S', name:'本命人格', tone:'这就是你身上最不容置疑的那部分', advice:'它是你的签名，别为了讨好世界去改它。' },
+  { min:76, tag:'A', name:'显著底色', tone:'明显高于常人，是你做事的默认方式', advice:'让它多上场，你会越来越像你自己。' },
+  { min:64, tag:'B', name:'清晰倾向', tone:'已经成型，但还能被环境塑造', advice:'找一位同类型的人物，看看他如何活。' },
+  { min:52, tag:'C', name:'潜藏可能', tone:'有影子，但还没被充分唤醒', advice:'从小场景开始试，别急着下结论。' },
+  { min:0,  tag:'D', name:'未启之维', tone:'目前不是你的主场，但完全可以生长', advice:'不必勉强，你的人生不需要每一项都强。' }
+];
+
+/* 12 位名著人物原型：一维一人，人物阵容与同类产品完全不同 */
+const PROTOS = {
+  A:{ name:'阿廖沙', en:'THE BELIEVER', icon:'🌱',
+    book:'《卡拉马佐夫兄弟》', author:'陀思妥耶夫斯基',
+    voice:'就算全世界都变坏，我也要先选择相信一次。',
+    tags:['赤子之心','不设防','以善抗恶'],
+    desc:'你是那种在泥泞里还愿意抬头看星星的人。你相信人心里总有一块地方是好的，哪怕它被埋得很深。你的善意不是不懂事，而是一种倔强的立场。',
+    echo:'在一个处处教你"别太单纯"的世界里，你仍然先把真心递出去。你被辜负过，却始终不肯把心门焊死——这份笨拙的勇敢，恰恰是最稀缺的东西。',
+    strengths:['让人放下戒备','把善意传出去','在坏消息里保住希望'],
+    blindspots:['容易被辜负','常把别人的错揽到自己身上'],
+    scene:'你多半会站在争吵的中间，不站队，只是轻声说一句："我们能不能先别急着恨。"然后真的有人因此冷静下来。',
+    books:[
+      { t:'《卡拉马佐夫兄弟》', a:'陀思妥耶夫斯基', why:'你会在这里看见自己那份"明知会被辜负也要相信"的执拗。' },
+      { t:'《小王子》', a:'圣埃克苏佩里', why:'同一种赤诚的另一种写法，提醒你真心从来不是幼稚。' },
+      { t:'《活着》', a:'余华', why:'当善意被生活反复碾压，这本书教你怎么把它留住。' }
+    ],
+    growth:'你的赤诚需要一层薄薄的边界。学会先看清再交心，你的善良才不会被消耗成委屈。' },
+
+  B:{ name:'希斯克利夫', en:'THE PROUD', icon:'🗻',
+    book:'《呼啸山庄》', author:'艾米莉·勃朗特',
+    voice:'我可以一无所有，但不能让人看轻我一寸。',
+    tags:['孤绝','不肯低头','爱恨分明'],
+    desc:'你身上有一道很高的墙，墙里是你不许任何人碰的尊严。你不轻易示弱，宁可一个人扛到天亮，也不肯在别人面前弯一下腰。',
+    echo:'你常被误解成"高冷"甚至"难搞"。其实你只是把人分得很清：值得的人你掏心掏肺，不值得的人你连客套都懒得给。你的疏离，是筛选，也是自保。',
+    strengths:['意志极硬','不被利益收买','活得有骨气'],
+    blindspots:['把孤独当铠甲','错过本可以拥有的温暖'],
+    scene:'若在名著里，你多半是那个站在人群边缘、一言不发却让人无法忽视的人。你一开口，全场都会安静。',
+    books:[
+      { t:'《呼啸山庄》', a:'艾米莉·勃朗特', why:'你会在这份极致的孤绝里，认出自己那团不肯熄灭的火。' },
+      { t:'《简·爱》', a:'夏洛蒂·勃朗特', why:'另一种"不肯低头"——平等地爱，而不是卑微地求。' },
+      { t:'《老人与海》', a:'海明威', why:'一个人可以被毁灭，但不能被打败，这句话你会懂。' }
+    ],
+    growth:'你的骄傲很贵，别用它挡住所有靠近。试着对一个人说一句"我其实也有点累"，那不是输。' },
+
+  C:{ name:'冉·阿让', en:'THE ENDURER', icon:'🌳',
+    book:'《悲惨世界》', author:'雨果',
+    voice:'我不喊疼。我只想再往前走一步，看看前面还有没有光。',
+    tags:['扛得住','沉默的重负','向善而行'],
+    desc:'你是那种被生活压弯过、却始终没被压断的人。你不擅长诉苦，也不指望奇迹，你只是日复一日地扛着，把该做的事做完。',
+    echo:'在这个推崇"及时止损"的时代，你是那个不肯轻易放手的人。你承受的比说出口的多得多，别人只看到你的稳，看不到你咬牙的那些夜晚。',
+    strengths:['抗压惊人','值得托付','越难越不退缩'],
+    blindspots:['习惯性硬扛','把求助当成丢脸'],
+    scene:'若在名著里，你一定是那个在所有人都放弃之后，还默默把最后一段路走完的人。你的名字不一定被记住，但你撑住了整个故事。',
+    books:[
+      { t:'《悲惨世界》', a:'雨果', why:'你会在这条漫长的救赎路上，看见自己那些没说出口的坚持。' },
+      { t:'《钢铁是怎样炼成的》', a:'奥斯特洛夫斯基', why:'同样是被捶打出来的硬度，读来会心一击。' },
+      { t:'《追风筝的人》', a:'胡赛尼', why:'关于背负、弥补与重新站起来，你会懂那种重量。' }
+    ],
+    growth:'你已经很能扛了，现在要学的是"放下"。有些担子本就不该你一个人背。' },
+
+  D:{ name:'孙悟空', en:'THE QUICKWIT', icon:'⚡',
+    book:'《西游记》', author:'吴承恩',
+    voice:'没有过不去的关，只有想不到的招。',
+    tags:['机敏','不服管','逢山开路'],
+    desc:'你的脑筋转得比谁都快。别人还在琢磨规则，你已经找到了绕过去的那条路。你身上有股野劲儿，最烦被框死，也最擅长在绝境里翻盘。',
+    echo:'在讲究流程与规矩的地方，你常显得"太跳"。可真正卡住所有人的难题，最后往往是靠你一个灵光解开的。你不按套路出牌，所以你总能出牌。',
+    strengths:['破局能力极强','反应快','越挫越有招'],
+    blindspots:['耐不住性子','容易得罪人'],
+    scene:'若在名著里，你就是那个在所有人都说"没救了"的时候，翻个跟头说"看我的"的人。你未必最守规矩，但你最有办法。',
+    books:[
+      { t:'《西游记》', a:'吴承恩', why:'你会在这只猴子的机灵与野性里，看到自己那股不服输。' },
+      { t:'《三国演义》', a:'罗贯中', why:'同样是斗智斗勇的舞台，你会看得手痒。' },
+      { t:'《福尔摩斯探案集》', a:'柯南·道尔', why:'另一种"聪明"的用法——把机锋变成推理。' }
+    ],
+    growth:'你的聪明用得越准越值钱。学会在动手前多想一步，你的机锋会从"小聪明"变成"大智慧"。' },
+
+  E:{ name:'浮士德', en:'THE SEEKER', icon:'🌙',
+    book:'《浮士德》', author:'歌德',
+    voice:'只要我还会为一件事心跳，我就不会停下来。',
+    tags:['永不满足','向上求索','以命相搏'],
+    desc:'你心里有一团火，烧的是"本可以更好"。你受不了停在原地，也受不了敷衍的答案。为了一个够远的目标，你愿意押上很多，哪怕别人说你疯了。',
+    echo:'在一个劝你"稳定就好"的世界里，你总在往前够。你也许跌过跤、被人笑过不切实际，但你从没真正熄火——这份不肯将就，是你最亮的地方。',
+    strengths:['有方向感','能点燃他人','不为眼前利益停留'],
+    blindspots:['容易忽视身边人','目标太大反而焦虑'],
+    scene:'若在名著里，你是那个宁可签下契约也要换一次真正活过的人。你的故事不一定圆满，但一定不无聊。',
+    books:[
+      { t:'《浮士德》', a:'歌德', why:'你会在这份"永不满足"里，认出自己那团不肯安分的火。' },
+      { t:'《月亮与六便士》', a:'毛姆', why:'为了心里的月亮，真的有人抛下满地的六便士。' },
+      { t:'《瓦尔登湖》', a:'梭罗', why:'当追得太累时，它会告诉你另一种"足够"的可能。' }
+    ],
+    growth:'理想需要落地。把那个太大的愿景，切成这一周就能做完的一小步——光才会真的照到地上。' },
+
+  F:{ name:'于连', en:'THE STRATEGIST', icon:'🎯',
+    book:'《红与黑》', author:'司汤达',
+    voice:'我看得懂这盘棋，也知道自己该站在哪一格。',
+    tags:['人情练达','审时度势','心有算计'],
+    desc:'你比同龄人更早看懂了世界的运行规则。你知道什么场合说什么话，什么人该给什么台阶。你不是虚情，你只是明白：光有真心，走不远。',
+    echo:'你常被说"太会来事"，甚至"心机重"。可你心里清楚，你护住的东西比谁都真。你玩的不是心机，是在一个不讲道理的世界里，替自己争一条路。',
+    strengths:['人情通透','善于权衡','在复杂局面站得稳'],
+    blindspots:['真心话越说越少','容易活成别人期待的样子'],
+    scene:'若在名著里，你是那个能从最底层一路往上走的人。你可以低头，但你从没忘记自己想去哪。',
+    books:[
+      { t:'《红与黑》', a:'司汤达', why:'你会在这份野心与算计里，看见自己那些不能明说的心事。' },
+      { t:'《教父》', a:'马里奥·普佐', why:'另一种极致的规则与人心，读来你会点头。' },
+      { t:'《了不起的盖茨比》', a:'菲茨杰拉德', why:'提醒你：算得再准，也别忘了自己最初想要什么。' }
+    ],
+    growth:'世故是本事，别让它糊住底色。偶尔说一句"不划算"的真心话，你会活得更松。' },
+
+  G:{ name:'卡门', en:'THE FLAME', icon:'🔥',
+    book:'《卡门》', author:'梅里美',
+    voice:'我要么全心地爱，要么彻底地走，中间那一档我不要。',
+    tags:['浓烈','自由不羁','敢爱敢恨'],
+    desc:'你活着就是要够真、够烈。温吞的日子、勉强的感情、将就的关系，你一样都受不了。你的爱像火，你的恨也像火，你宁可烧尽，也不肯暗着。',
+    echo:'在一个劝你"别太投入"的时代，你偏要全情投入。你被人说任性、说极端，可你只是不肯把人生过成一杯温水。你的浓度，是很多人体会不到的活法。',
+    strengths:['情感真挚浓烈','活得痛快','能感染身边人'],
+    blindspots:['容易走极端','伤人也伤自己'],
+    scene:'若在名著里，你是那个宁死也不肯被驯服的人。你的一生也许短，但每一天都是烧着的。',
+    books:[
+      { t:'《卡门》', a:'梅里美', why:'你会在这份不肯被驯服的烈性里，看到自己的影子。' },
+      { t:'《安娜·卡列尼娜》', a:'托尔斯泰', why:'同样是"不能燃烧就宁可熄灭"的选择，你会懂。' },
+      { t:'《霍乱时期的爱情》', a:'马尔克斯', why:'把浓烈熬成一生，你会被这种执着击中。' }
+    ],
+    growth:'烈火要有炉子。给情绪一个安全的出口，别让它烧掉你真正在乎的东西。' },
+
+  H:{ name:'翠翠', en:'THE CLEAR', icon:'💧',
+    book:'《边城》', author:'沈从文',
+    voice:'我不太会争，也不太会说。可我心里，其实都明白。',
+    tags:['清澈','不争','心思干净'],
+    desc:'你身上有一种很少见的干净。别人把日子过成一团麻，你却能从中看见最朴素的那根线。你不争不抢，也不太算计，可你活得比很多人都通透。',
+    echo:'在一个讲究"锋芒"的世界里，你显得安静甚至"没存在感"。可真正靠近你的人都会说：和你待着，心里就静了。你不吵不闹，却是很多人的定盘星。',
+    strengths:['心性通透','不内耗','让人安心'],
+    blindspots:['容易显得不上进','在复杂局面里往后退'],
+    scene:'若在名著里，你是那条江边安静坐着的人。故事闹得天翻地覆，你却始终守着自己那点清澈，谁也搅不浑。',
+    books:[
+      { t:'《边城》', a:'沈从文', why:'你会在这份清澈里，认出自己那种"不争而自明"的活法。' },
+      { t:'《瓦尔登湖》', a:'梭罗', why:'另一种回归简单的生活实验，读来会心。' },
+      { t:'《小王子》', a:'圣埃克苏佩里', why:'用最简单的话说最要紧的事，你会喜欢。' }
+    ],
+    growth:'澄明不是不作为。你可以安静，但该站出来的时候，请让人看见你的分量。' },
+
+  I:{ name:'狂人', en:'THE REBEL', icon:'💥',
+    book:'《狂人日记》', author:'鲁迅',
+    voice:'你们都说这是天经地义，可我偏要问一句：凭什么？',
+    tags:['看穿','不肯同流','一针见血'],
+    desc:'你天生对"向来如此"过敏。别人说一直都这样，你偏要问一句为什么。你不是为了反对而反对，你只是无法忍受明明不对却装作没看见。',
+    echo:'在一个习惯"多一事不如少一事"的环境里，你是那个还会较真的人。你常被说太冲、太较真，可正是你，替沉默的大多数说出了那句没人敢说的话。',
+    strengths:['敢说真话','不被规训','推动真正的改变'],
+    blindspots:['容易四处树敌','为反抗而反抗'],
+    scene:'若在名著里，你是那个在满屋子人都说"正常"的时候，突然拍案而起的人。你也许会被当成疯子，但你看见的东西，后来都被证明是真的。',
+    books:[
+      { t:'《狂人日记》', a:'鲁迅', why:'你会在这声呐喊里，认出自己那份"看不惯就不闭嘴"的倔。' },
+      { t:'《1984》', a:'奥威尔', why:'当所有人都说"二加二等于五"，你会懂那种窒息。' },
+      { t:'《局外人》', a:'加缪', why:'另一种不肯表演的反抗，冷冷地击中你。' }
+    ],
+    growth:'叛逆要先有实力兜底。把不服气变成拿得出手的东西，你的反抗才有重量。' },
+
+  J:{ name:'索尼娅', en:'THE MERCIFUL', icon:'💗',
+    book:'《罪与罚》', author:'陀思妥耶夫斯基',
+    voice:'你跌得那么深，我不觉得你脏。我只是想陪你走一段。',
+    tags:['柔软','接得住人','以善渡人'],
+    desc:'你有一种很难得的柔软：别人皱一下眉，你心里就跟着一沉。你愿意蹲下来陪一个陌生人，也愿意替不值得的人求一次情。你的善不是软弱，是一种力量。',
+    echo:'你常被当成"老好人"，被人占便宜也不吭声。可你的心里有一杆秤：你不是不会拒绝，你只是舍不得看别人难堪。这份柔软，是这个世界少有的温度。',
+    strengths:['共情力极强','愿意付出','能接住崩溃的人'],
+    blindspots:['容易透支自己','分不清同情与责任'],
+    scene:'若在名著里，你是那个在所有人都唾弃一个人时，还愿意握住他的手的人。你不审判，你只陪着——而正是这份陪伴，救了一个灵魂。',
+    books:[
+      { t:'《罪与罚》', a:'陀思妥耶夫斯基', why:'你会在这份"以善渡人"的柔软里，看见自己的重量。' },
+      { t:'《活着》', a:'余华', why:'当苦难铺天盖地，这本书教你怎么继续温柔。' },
+      { t:'《解忧杂货店》', a:'东野圭吾', why:'另一种"接住别人"的方式，读来会暖。' }
+    ],
+    growth:'慈悲要留一份给自己。你不能一直往外给，也要允许自己被照顾。' },
+
+  K:{ name:'福尔摩斯', en:'THE ORDERED', icon:'📐',
+    book:'《福尔摩斯探案集》', author:'柯南·道尔',
+    voice:'没有解不开的乱麻，只有还没被看清的那根线。',
+    tags:['逻辑严整','不肯含糊','还原真相'],
+    desc:'你在混乱里会本能地去找结构。一件事要有因果、要能复盘、要说得清，你才安心。别人嫌你较真，可最后收拾残局的，往往正是你。',
+    echo:'在一个爱说"差不多得了"的世界里，你偏要把每个细节抠清楚。你常被说"太较真""没情趣"，但大家心里都清楚：真出了事，最靠得住的是你。',
+    strengths:['逻辑缜密','可靠可托','善于还原真相'],
+    blindspots:['容不下模糊与意外','容易过度控制'],
+    scene:'若在名著里，你是那个所有人都乱成一团时，还能冷静说"让我把线索重新排一遍"的人。你不慌，因为你相信万事皆有解。',
+    books:[
+      { t:'《福尔摩斯探案集》', a:'柯南·道尔', why:'你会在这份精确与冷静里，认出自己那颗"必须弄明白"的心。' },
+      { t:'《东方快车谋杀案》', a:'阿加莎·克里斯蒂', why:'一场纯粹的推理盛宴，你的脑子会停不下来。' },
+      { t:'《人类简史》', a:'尤瓦尔·赫拉利', why:'把"理清结构"的快感，放大到整个人类史。' }
+    ],
+    growth:'规则是工具，不是信仰。给意外留一点位置，你会发现世界比你想的更有趣。' },
+
+  L:{ name:'奥德修斯', en:'THE WANDERER', icon:'⛵',
+    book:'《奥德赛》', author:'荷马',
+    voice:'路还长着呢。至于终点在哪，等走到了再说。',
+    tags:['在路上','见多识广','随遇而安'],
+    desc:'你待不住。不是坐不住，而是心里总有一条更远的路在响。你享受出发本身，哪怕不知道终点在哪。安稳对你是牢笼，漂泊才是归处。',
+    echo:'在一个催你"赶紧定下来"的世界里，你总在路上。你被说"不踏实""没定性"，可你的见识、你的故事、你的从容，恰恰是那些早早安顿的人一辈子都给不出的。',
+    strengths:['适应力强','眼界开阔','心态开放'],
+    blindspots:['难以长期扎根','承诺说得太轻'],
+    scene:'若在名著里，你是那个明知回家的路有十年，还是一步步走下去的人。你走的每一段路，最后都成了你的故事。',
+    books:[
+      { t:'《奥德赛》', a:'荷马', why:'你会在这段漫长漂泊里，看见自己那颗"永远想再走一段"的心。' },
+      { t:'《在路上》', a:'杰克·凯鲁亚克', why:'同一种"上路"的冲动，读来血脉喷张。' },
+      { t:'《百年孤独》', a:'马尔克斯', why:'走再远也绕不开的来处，会让你沉默很久。' }
+    ],
+    growth:'游荡也要有锚。给心留一个可以回去的地方，走得再远都不会空。' }
+};
+
+
+/* ===== 07-guide1.js ===== */
+/* ============================================================
+   书灵 · 深度指南数据（第一部分：A–F）
+   每位原型 6 个区块：
+     shadow  灵魂暗面（你不敢承认的隐秘渴望）
+     attract 致命吸引（灵魂共振）
+     enemy   精神天敌（能量黑洞）
+     career  降维打击（现世搞钱与事业天赋）
+     money   搞钱忠告
+     avoid   避坑锦囊（3 条）
+   全部原创，不引用原著原文，仅提炼人物精神内核
+   ============================================================ */
+
+const GUIDE_1 = {
+
+  A:{
+    shadow:'你看起来温和、好说话，谁都能来找你帮个忙。但只有你自己知道，你心里有一套极严的标准：你付出真心，就暗暗期待对方也拿真心来换。当这种期待落空，你不会吵不会闹，只会在心里默默给那个人降一级——从"值得的人"变成"普通熟人"。你不是不记仇，你只是把账记在心里，然后一点一点把人推远。这份"温柔的失望"，是你最不肯承认的暗面。',
+    attract:'你很容易被那种"嘴上冷硬、心里其实很软"的人吸引。他们表面上不需要你，甚至有点不耐烦，可你偏偏能看见他们藏起来的那点脆弱。你会忍不住想去暖他、去证明"我是例外的那个"。这种"以柔克刚"的拉扯，让你既着迷又消耗。',
+    enemy:'你最怕的是那种把你的善意当成理所当然的人——你帮了十次，第十一次没帮，他就翻脸。他们从不觉得欠你什么，还觉得你"帮人还想要回报"。和这种人待久了，你会慢慢怀疑自己是不是不该这么好心。',
+    career:'你的天赋是"让人放下防备"。你天生适合做教育、医护、公益、心理、以及一切需要"先建立信任再谈事"的行业。你不需要技巧，你的真诚本身就是最强的说服力。别人费半天劲谈不下来的合作，你陪人聊一下午，对方就愿意把心交给你。',
+    money:'你的钱漏在一个"不好意思"上——不好意思谈钱，不好意思涨价，不好意思拒绝免费帮忙。从今天起，把"善良"和"免费"分开：你可以对人好，但你的时间和专业要明码标价。你的善意很贵，别让它变成廉价的消耗品。',
+    avoid:[
+      {t:'给善良装上闸门：你的心是敞开的，但不该对所有人敞开。先看清一个人值不值得，再决定要不要交底。慢一点，不会显得你冷漠。'},
+      {t:'允许自己"小气"一次：你不必永远做那个懂事、体贴、先退让的人。偶尔为自己争一次，天不会塌，反而会有人开始尊重你。'},
+      {t:'别把失望憋成内伤：你习惯把委屈咽下去，可它不会消失，只会变成隔阂。学会在当下说出来，比在心里给人判刑要健康得多。'}
+    ]
+  },
+
+  B:{
+    shadow:'你身上有一堵很高的墙，墙里是你不许任何人碰的尊严。你不轻易示弱，宁可一个人扛到天亮，也不愿在谁面前说一句"我撑不住了"。可这堵墙有个代价：它挡住了伤害，也挡住了温暖。你常在心里偷偷羡慕那些能哭能闹、能被安慰的人，却告诉自己"我不需要"。这份"逞强到孤独"的倔，是你最不愿面对的暗面。',
+    attract:'你会被那种"完全不把你当回事、却又隐约懂你"的人吸引。他们不讨好你、不揣测你，甚至敢当面顶你两句——反而是这种不卑不亢，让你觉得遇到了同量级的人。你会为了一个"懂你骄傲"的眼神，把城墙悄悄降下一寸。',
+    enemy:'你最受不了的是那种"用热情强行入侵"的人——不管你要不要，他都要关心你、安排你、替你做决定，还管这叫"为你好"。他们越靠近，你越想逃。你的疏离在他们眼里是"不识好歹"，你的沉默在他们眼里是"装清高"。',
+    career:'你的优势是"不被收买"。你极其适合做独立创作、研究、评论、独立执业、以及任何"靠作品和判断说话、不需要讨好谁"的领域。你一旦认定方向，就能一个人死磕到底。别人需要一群人壮胆，你一个人就能成军。',
+    money:'你的钱漏在"不肯低头"上——不愿求人、不愿合作、不愿为了资源弯一下腰。这让你干净，也让你错过一些机会。学会区分"丢尊严"和"谈合作"：前者不做，后者可以做。真正的强大，是能屈能伸，而不是永远绷着。',
+    avoid:[
+      {t:'把"求助"和"软弱"分开：让一个人帮你搬个东西、听你说句话，不代表你输了。你扛得太久，是时候允许别人分担一点。'},
+      {t:'给骄傲留一扇小门：你不需要向所有人敞开，但至少要有一个能看见你真实样子的人。哪怕只有一个，也够你撑过很多个夜晚。'},
+      {t:'别用冷淡做筛子：你用疏离筛选值得的人，可筛到最后常常只剩自己。试着先给出一点点温度，再看对方怎么接。'}
+    ]
+  },
+
+  C:{
+    shadow:'你是那种被生活压弯过、却没被压断的人。你不喊疼、不诉苦，把该扛的都默默扛下来。可你心里藏着一个不肯说出口的念头："为什么总是我在撑？"你习惯了做那个不会倒下的人，以至于身边所有人都默认你不需要被照顾。这份"撑到最后连自己也信了"的孤独，是你的暗面。',
+    attract:'你容易被那种"看起来需要被保护"的人吸引。他们或许脆弱、或许总在闯祸，你会在照顾他们的过程中，找到一种"我被需要"的踏实感。你嘴上抱怨"又得我来收拾"，心里却因为这个角色而安心——因为忙着扛别人，就不用面对自己的空。',
+    enemy:'你最怕的是那种"轻飘飘、随时能转身就走"的人。他们不负责任、不承诺、遇事就躲，把烂摊子留给你。你付出所有去托底，他们却觉得"反正有你"。这种人会把你仅剩的力气，一点点榨干。',
+    career:'你的天赋是"在混乱里稳住局面"。你最适合做医疗、工程、公共事务、运营、以及任何"需要有人兜底、越难越要有人撑着"的岗位。当所有人慌成一团时，你是那个还能说"别急，一件件来"的人。你的稳定，就是团队的地基。',
+    money:'你的钱漏在"不好意思拒绝"上——别人开口你就接，明明已经超负荷还是说"没问题"。从今天起，学会说"这次我帮不了"。你不是机器，你的能量有限；把自己照顾好，你才能长久地扛下去。',
+    avoid:[
+      {t:'允许自己倒下一次：你不必永远是那个最靠得住的人。累了就说累，撑不住就歇一歇，这不会让你变得没用，只会让你活得更久。'},
+      {t:'别把"被需要"当成存在的证明：你值得被爱，不是因为你扛了多少，而是因为你就是你。即使什么都做不了，你依然值得。'},
+      {t:'学会把担子分出去：你总觉得"别人做不好"，于是全揽在自己身上。试着放手一次，允许别人做得不完美，你会轻松很多。'}
+    ]
+  },
+
+  D:{
+    shadow:'你的脑子转得比谁都快，一眼就能看穿别人的心思和事情的破绽。你享受这种"看透一切"的爽感。可你的暗面是：你看得太清，以至于很难真正投入。你常在人群里做一个清醒的旁观者，看着别人认真、激动、投入，心里冷笑"这有什么意义"。这份"清醒到疏离"的凉，让你比谁都聪明，也比谁都孤独。',
+    attract:'你会被那种"比你更疯、更不计后果"的人吸引。他们不管不顾地投入，热烈得近乎愚蠢，正是你这辈子最缺的东西。你想靠近那份滚烫，又怕被烫伤；你想学他们那样活，又忍不住在旁边分析。这种矛盾，让你对这类人欲罢不能。',
+    enemy:'你最受不了的是那种"又蠢又自信、还特别爱说教"的人。他们说的话漏洞百出，偏偏自我感觉良好，还非要拉着你听。你要么忍不住当场戳穿，要么憋得内伤。这种人多了，你会对人性彻底失望。',
+    career:'你的天赋是"一眼看到问题的根"。你极其适合做谈判、媒体、投资、律师、策划、咨询——任何"需要快速判断、抓住要害"的领域。别人还在绕圈子，你已经看到了结局。你的价值，就是替所有人省下走弯路的时间。',
+    money:'你的钱漏在"看不上"上——你觉得很多赚钱的事太low、太笨、太没技术含量，不屑去做。可恰恰是那些"不够聪明"的事最赚钱。放下那点优越感：把机锋用在解决问题上，而不是证明别人蠢。你的聪明，应该换成真金白银。',
+    avoid:[
+      {t:'少赢一句嘴，多留一分情：你看穿不说穿，是修养；说穿了还补一刀，是伤人。把敏锐用在解决问题上，别用在赢对话上。'},
+      {t:'允许自己"笨"一次：你不必事事都精明。偶尔装傻、偶尔不计算，你会发现轻松很多，别人也更愿意靠近你。'},
+      {t:'找到一件值得你"不清醒"的事：你太习惯旁观了。找一件让你愿意放下分析、真心投入的事——那才是你活得最像人的时刻。'}
+    ]
+  },
+
+  E:{
+    shadow:'你心里始终有一团火，烧的是"这个世界本该更好"。你为它较真、为它不甘、为它跟现实死磕。可你的暗面是：你对自己太狠，对身边人也太苛。当别人选择妥协、选择将就，你会在心里悄悄看不起他们，觉得他们"没有灵魂"。这份"道德上的优越感"，让你越来越高，也越来越孤单。',
+    attract:'你会被那种"同样在跟世界死磕"的人吸引。你们一见如故，聊到深夜，觉得终于遇到了懂自己的人。你们彼此点燃，把理想说得天昏地暗。可当热情退去，你们也容易因为"谁更纯粹"而互相刺痛。',
+    enemy:'你最受不了的是那种"彻底躺平、还嘲笑你认真"的人。他们把"看透"当智慧，把"务实"当成熟，觉得你的理想是幼稚。他们越劝你"别折腾了"，你越想证明给他们看——可这份较劲，也在消耗你。',
+    career:'你的天赋是"让人觉得值得"。你极其适合做社会创新、教育、写作、NGO、产品愿景——任何"需要有人先相信、别人才敢跟"的领域。你能把一件没影的事说得让人热血沸腾，然后真的有人愿意跟你干。这份"点火"的能力，千金难买。',
+    money:'你的钱漏在"看不上钱"上——你觉得谈钱俗、觉得变现是妥协。可理想没有钱撑腰，就只是空谈。把"赚钱"和"背叛理想"分开：赚钱是为了让理想活得更久。先让自己站稳，你的光才能照到更多人。',
+    avoid:[
+      {t:'把大愿景切成这一周能做的一件事：你想改变世界，但世界是一天天过的。先把眼前的这一步走好，理想才不会是空话。'},
+      {t:'允许别人选择平庸：不是每个人都必须像你一样燃烧。有人只想安稳过小日子，那不是堕落，那也是一种活法。'},
+      {t:'对自己松一点：你不是圣人，你会累、会怕、会想放弃。承认这些不丢人，反而让你更真实、更有人味。'}
+    ]
+  },
+
+  F:{
+    shadow:'你比同龄人更早看懂了世界怎么运转——你知道什么话该在什么时候说，什么台阶该给谁。这让你处处得体、从不吃亏。可你的暗面是：你看得太懂，以至于很难再有"不算计"的真诚。你会在说一句漂亮话的同时，心里飞快地算着得失。这份"清醒的圆滑"，让你活得顺，却偶尔在深夜觉得，自己好像谁都没真正靠近过。',
+    attract:'你会被那种"根本不会算计、单纯到有点傻"的人吸引。他们说话直、心思浅、喜怒都写在脸上。你一边觉得他们"幼稚得可笑"，一边又忍不住靠近——因为他们身上有你早就丢掉的那种坦荡。',
+    enemy:'你最受不了的是那种"又蠢又较真、油盐不进"的人。他们看不懂局势，听不懂暗示，你费尽心思铺的台阶，他们一脚就踹翻。跟这种人打交道，你会觉得自己所有的智慧都喂了狗。',
+    career:'你的天赋是"在复杂局面里找到那条能走的路"。你极其适合做商务、管理、政商、销售、资源整合——任何"人多、事杂、需要有人穿针引线"的场合。你总能知道谁该跟谁说话、什么事该在什么时候提。你就是那个把一盘散沙捏成局的人。',
+    money:'你赚钱的本事不缺，缺的是"知足"。你太擅长计算，以至于永远在看"还能不能多拿一点"。学会停下来：钱赚不完，但信任用一次少一次。别为了眼前的一点利，把长久的关系做没了。',
+    avoid:[
+      {t:'偶尔说一句"不划算"的真心话：你太会权衡了，以至于忘了真诚的滋味。对一两个值得的人，放下算计，说说心里话。'},
+      {t:'别把所有人都当棋子：你看人先看"有什么用"，久了会累，也会冷。有些人值得你单纯地喜欢，不图什么。'},
+      {t:'给自己留一块不算计的地方：工作是棋局，但生活不该全是。找一件你纯粹因为喜欢才做的事，不为任何人。'}
+    ]
+  }
+};
+
+/* ===== 08-guide2.js ===== */
+/* ============================================================
+   书灵 · 深度指南数据（第二部分：G–L）
+   ============================================================ */
+
+const GUIDE_2 = {
+
+  G:{
+    shadow:'你活着就是要够真、够烈。温吞的日子、勉强的感情、将就的关系，你一样都受不了。可你的暗面是：你把"浓烈"当成了唯一真实的标准，以至于平淡在你眼里等于"不爱了""没意思了"。你会为了重新感受到那种心跳，亲手把稳定的东西推翻。这份"嗜痛成瘾"，让你活得比谁都痛快，也比谁都容易遍体鳞伤。',
+    attract:'你会被那种"能接住你全部烈度"的人吸引。他们不怕你的极端、不躲你的情绪，甚至敢跟你对着烧。你们在一起像两团火互相照亮，也互相灼伤。你要的从来不是安稳，是"有人陪我疯到底"。',
+    enemy:'你最受不了的是那种"永远温温的、什么都无所谓"的人。你掏心掏肺，他回你一句"都行"；你气得发抖，他说"你至于吗"。这种不痛不痒的态度，比冷暴力还让你窒息——你的火落在水里，连个响都没有。',
+    career:'你的天赋是"把人点燃"。你极其适合做表演、音乐、创作、销售、创业——任何"需要浓度、需要感染力"的领域。你做事不是"完成"，而是"倾尽所有"。你的作品、你的表达，都带着一股别人模仿不来的狠劲。',
+    money:'你的钱漏在"冲动"上——喜欢就买、上头就投、情绪一来就做大决定。你的钱不是赚不到，是守不住。给自己设一道"冷静期"：任何超过一定数额的花费，先放三天。别让一时的火，烧掉你攒了很久的底气。',
+    avoid:[
+      {t:'给烈火修一个炉子：你的情绪是燃料，不是炸弹。找个安全的出口——写作、运动、创作——让它烧出光，而不是烧掉你在乎的人。'},
+      {t:'别把"平淡"当成"不爱"：心跳会慢下来，不代表感情淡了。学会在细水长流里找到另一种浓烈，你会走得更远。'},
+      {t:'给自己留一条退路：你做事不留余地，赢了痛快，输了也惨烈。偶尔给自己留一扇能回头的小门，不是懦弱，是清醒。'}
+    ]
+  },
+
+  H:{
+    shadow:'你身上有一种很少见的干净——不争、不抢、不太算计，日子过得清清爽爽。可你的暗面是：这份"干净"有时候也是一种逃避。你不是不想争，你是怕争起来难看、怕卷进去就脏了自己，于是选择退到一边，告诉自己"这不重要"。这份"用淡泊包装的退缩"，让你错过了很多本该属于你的东西。',
+    attract:'你会被那种"热烈、笃定、有主意"的人吸引。他们敢爱敢恨、敢要敢争，正是你做不出来的样子。你会不自觉地被他们带着往前走，觉得"跟着他，好像也能活得更有劲一点"。',
+    enemy:'你最受不了的是那种"处处算计、句句带刺"的人。他们把简单的事搞得很复杂，把好好的关系弄得像交易。跟他们待一会儿，你就觉得心里被搅浑了，得花好久才能重新静下来。',
+    career:'你的天赋是"让人安定"。你极其适合做教育、疗愈、手作、自然相关、写作——任何"需要耐心、需要静气、需要慢慢来"的领域。你不擅长冲刺，但你擅长长久。别人三分钟热度，你能十年如一日地把一件小事做到极致。',
+    money:'你的钱漏在"不上心"上——你不太在意钱，懒得算、懒得争、懒得为自己谈条件。可"不在意"不等于"不需要"。给自己立个规矩：该你的，就大大方方地要。清高不能当饭吃，钱也不脏。',
+    avoid:[
+      {t:'该争的时候，别退：淡泊是好品质，但不能变成"什么都不要"。遇到真正重要的东西，请站出来，让人看见你的分量。'},
+      {t:'别用"简单"逃避复杂：有些事就是复杂，躲不开的。学会直面它，哪怕会弄得一身狼狈，也比一辈子绕开要强。'},
+      {t:'给自己的生活加一点"想要"：你太容易满足，也太容易放弃。试着认真地去渴望一件东西，然后为它努一次力。'}
+    ]
+  },
+
+  I:{
+    shadow:'你天生对"理所当然"过敏。别人说向来如此，你偏要问一句凭什么。你替沉默的人说出那句没人敢说的话。可你的暗面是：你太容易"为反对而反对"。有时候你不是真的不同意，你只是受不了"跟别人一样"。这份"必须与众不同的执念"，让你把很多本可以合作的人，推成了对立面。',
+    attract:'你会被那种"同样不肯低头"的人吸引。他们身上有一股不服管的劲，跟你同频。你们能一起骂这个荒谬的世界，觉得终于遇到了同类。可当你们意见不合，也最容易互相扎得最狠。',
+    enemy:'你最受不了的是那种"唯唯诺诺、见风使舵"的人。他们明明心里有想法，嘴上却永远"好好好"；明明看到了不对，却选择装没看见。这种圆滑，在你眼里就是一种共谋。',
+    career:'你的天赋是"戳破假象"。你极其适合做媒体、公益、法律、评论、创业——任何"需要有人站出来说不"的领域。你能看到所有人假装看不到的问题，并且有胆量说出来。这个世界需要你这样"不合时宜"的人。',
+    money:'你的钱漏在"看不上规则"上——你不屑于玩那些"俗气"的商业规则，觉得迎合市场就是背叛自己。可改变世界的前提，是先活下来。学会在规则里周旋，不是妥协，是为了让你有资格继续反抗。',
+    avoid:[
+      {t:'先把实力练硬，再谈反抗：光有一腔不服气不够，你得有拿得出手的东西。实力，才是你所有"不"的底气。'},
+      {t:'分清"该反的"和"只是不爽的"：不是所有规则都值得你冲撞。把力气省下来，用在真正重要的事上，你的反抗才有重量。'},
+      {t:'留几个能听你说话的人：你树敌太快，朋友太少。哪怕只有一两个，也值得你收起锋芒，好好待他们。'}
+    ]
+  },
+
+  J:{
+    shadow:'你有一种很少见的柔软：别人皱一下眉，你心里就跟着一沉。你愿意蹲下来陪一个陌生人，也愿意替不值得的人求一次情。可你的暗面是：你分不清"同情"和"责任"。你总觉得"我不帮他，他就完了"，于是把别人的重担一件件揽到自己身上。这份"以爱为名的越界"，让你活得比谁都累，也让被你帮的人越来越离不开你。',
+    attract:'你会被那种"看起来伤痕累累、需要被拯救"的人吸引。他们越破碎，你越想靠近；他们越依赖你，你越觉得"我对他是重要的"。你在照顾别人的过程中获得存在感，却常常忘了问自己：这段关系里，谁在照顾我？',
+    enemy:'你最受不了的是那种"冷硬、算计、把你的善良当软弱"的人。你掏心掏肺地对他好，他反过来利用你、消耗你，还觉得你"傻"。这种人会把你仅剩的温柔，一点点磨成怨。',
+    career:'你的天赋是"接住别人"。你极其适合做医护、社工、教育、公益、心理——任何"需要共情、需要有人接住崩溃的人"的领域。你的存在本身就是一种安慰。很多走投无路的人，是因为遇到你，才又愿意活下去。',
+    money:'你的钱漏在"不忍心"上——不好意思收钱、不好意思催债、动不动就自掏腰包帮人。你得明白：收费不是冷漠，是让你能持续帮下去的前提。你的善良也要吃饭，别把自己耗干了。',
+    avoid:[
+      {t:'慈悲要留一份给自己：你不能一直做那个往外给的人。允许自己被照顾、被心疼，你才有力气继续温柔。'},
+      {t:'学会说"我帮不了"：你不是菩萨，渡不了所有人。分清"他的课题"和"我的责任"，你会活得轻松很多。'},
+      {t:'别用付出换爱：你值得被爱，不是因为你帮了谁，而是因为你就是你。别把"被需要"当成"被爱"。'}
+    ]
+  },
+
+  K:{
+    shadow:'你在混乱里会本能地去找结构，一件事要有因果、能复盘，你才安心。你看似冷静、可靠、什么都能理清。可你的暗面是：你太需要"掌控"了。一旦事情脱离预期、一旦有人不按你的逻辑来，你心里就会焦躁不安，忍不住想去纠正、去安排、去把一切拉回轨道。这份"必须一切尽在掌握"的紧绷，让你活得比谁都累。',
+    attract:'你会被那种"松弛、随性、活在当下"的人吸引。他们不计划、不焦虑、走到哪算哪，正是你做不到的样子。你会一边觉得他们"太不靠谱"，一边又偷偷羡慕那份自在——因为他们身上，有你缺的那口气。',
+    enemy:'你最受不了的是那种"随口答应、从不兑现、计划说变就变"的人。他们把你的秩序搅得一团糟，让你的所有安排都落空。跟他们合作，你会被那种"失控感"逼得抓狂。',
+    career:'你的天赋是"把混乱理成秩序"。你极其适合做法律、科研、审计、工程、侦探式的工作——任何"需要严谨、需要还原真相、需要有人兜底"的领域。当所有人乱成一团，你是那个能坐下来把线索一条条理清楚的人。',
+    money:'你的钱漏在"过度谨慎"上——你怕风险、怕不确定，于是把钱死死攥着，错过很多机会。也可能反过来，你太想"精确掌控"，在投资上过度自信。记住：钱要管理，但不必控制到每一分。留点弹性给意外。',
+    avoid:[
+      {t:'给意外留一点位置：计划赶不上变化是常态。学会在失控时不慌，你会发现世界比你想的更有趣。'},
+      {t:'别用"正确"要求所有人：你逻辑严密，但不是每个人都活在你的系统里。允许别人用他们的方式做事，哪怕在你看来"不对"。'},
+      {t:'偶尔让自己乱一次：不列清单、不做计划，随便过一天。你会惊讶地发现，天并没有塌下来。'}
+    ]
+  },
+
+  L:{
+    shadow:'你待不住。不是坐不住，而是心里总有一条更远的路在响。你享受出发本身，哪怕不知道终点在哪。可你的暗面是：你用"在路上"逃避"扎根"。你不是不想安定，你是怕一旦停下来，就要面对那些被你一直在躲的东西——一段需要负责的关系、一份需要熬的事业、一个真实而平庸的自己。这份"用漂泊掩盖的逃避"，让你走得越远，心里越空。',
+    attract:'你会被那种"笃定、踏实、有根"的人吸引。他们不漂、不逃、安安稳稳地把日子过成了家。你会一边觉得他们"太无趣"，一边又忍不住被那份安定吸引——因为他们身上，有你一直缺的那个"可以回去的地方"。',
+    enemy:'你最受不了的是那种"用安稳绑架你"的人。他们劝你"别折腾了""该定下来了""你看谁谁谁都结婚生子了"。他们不理解你的路，还要用他们的标准来审判你。这种"好意"，比嘲讽更让你窒息。',
+    career:'你的天赋是"适应与见识"。你极其适合做旅行、自由职业、跨文化工作、探险、内容创作——任何"需要不断面对新环境、需要开放心态"的领域。你去过的地方、见过的人，都会变成你身上别人拿不走的东西。你的开阔，就是一种稀缺。',
+    money:'你的钱漏在"没规划"上——走到哪花到哪，今朝有酒今朝醉。自由不等于没有底。给自己留一笔"随时能回家"的钱：有了这个锚，你的漂泊才不是流亡，而是一种选择。',
+    avoid:[
+      {t:'给心留一个可以回去的地方：走得再远，也要有一个锚——一个地方、一个人、或一件你放不下的事。有锚的漂泊，才是自由。'},
+      {t:'别用"离开"解决所有问题：有些问题是跟着你走的，换个城市、换份工作也甩不掉。该面对的，迟早要面对。'},
+      {t:'学会对一个人"说到做到"：你承诺说得轻，因为你怕被绑住。可真正的亲密，恰恰来自"我答应你的，我一定会回来"。'}
+    ]
+  }
+};
+
+</script>
+<script>
+(function(){
+  const DIMS_ALL = DIMS;
+  const GUIDES = Object.assign({}, GUIDE_1, GUIDE_2);
+
+  // 四章分组
+  const GROUPS = [
+    { title:'第一章 · 向善者', sub:'以真心丈量世界，宁可自己吃亏也不肯变冷的一群人', keys:['A','J','C'] },
+    { title:'第二章 · 孤峭者', sub:'把自己关在高处，用不肯低头守住最后一点尊严', keys:['B','I','K'] },
+    { title:'第三章 · 通透者', sub:'看得太清，所以活得太累；算得太明，反而离人最远', keys:['D','F'] },
+    { title:'第四章 · 燃灯者', sub:'不肯将就地活，要么全部，要么不要；在燃烧与漂泊中确认存在', keys:['E','G','H','L'] }
+  ];
+
+  const dimOf = k => DIMS_ALL.find(d=>d.k===k);
+
+  // 生成目录
+  const toc = document.getElementById('tocList');
+  let idx=1;
+  GROUPS.forEach(g=>{
+    g.keys.forEach(k=>{
+      const d=dimOf(k), p=PROTOS[k];
+      const li=document.createElement('li');
+      li.innerHTML = `<a href="#p-${k}">
+        <span class="toc-no">${String(idx).padStart(2,'0')}</span>
+        <span class="toc-ic">${p.icon}</span>
+        <span class="toc-name">${p.name}</span>
+        <span class="toc-dim">${d.n} · ${p.book.replace(/《|》/g,'')}</span>
+      </a>`;
+      toc.appendChild(li);
+      idx++;
+    });
+  });
+
+  // 生成正文
+  const box=document.getElementById('chapters');
+  let n=0;
+  GROUPS.forEach(g=>{
+    const ch=document.createElement('section');
+    ch.className='chapter';
+    ch.innerHTML=`<div class="ch-kicker">CHAPTER</div>
+      <h2 class="ch-title">${g.title}</h2>
+      <p class="ch-desc">${g.sub}</p>`;
+    box.appendChild(ch);
+
+    g.keys.forEach(k=>{
+      n++;
+      const d=dimOf(k), p=PROTOS[k], gd=GUIDES[k];
+      if(!gd){ console.warn('缺少指南数据:',k); return; }
+      const el=document.createElement('article');
+      el.className='proto-card';
+      el.id='p-'+k;
+      el.innerHTML=`
+        <div class="pc-head">
+          <div class="pc-icon-txt">${p.icon}</div>
+          <div class="pc-ht">
+            <div class="pc-no">${String(n).padStart(2,'0')} / ${p.en}</div>
+            <div class="pc-name">${p.name}</div>
+            <div class="pc-cord">文学坐标 · ${p.author}《${p.book.replace(/《|》/g,'')}》</div>
+            <span class="pc-dim-tag">${d.icon} ${d.n} · ${d.en}</span>
+          </div>
+        </div>
+        <div class="pc-voice">「${p.voice}」</div>
+
+        <div class="blk shadow">
+          <div class="blk-h"><span class="bh-mark">壹</span>灵魂暗面 · 你不敢承认的那一面</div>
+          <p>${gd.shadow}</p>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="bh-mark">贰</span>宿命羁绊 · 谁在靠近你，谁在消耗你</div>
+          <div class="bond-grid">
+            <div class="bond attract">
+              <div class="bond-ic">♡</div>
+              <div class="bond-b">
+                <div class="bond-t">致命吸引 · 灵魂共振</div>
+                <p>${gd.attract}</p>
+              </div>
+            </div>
+            <div class="bond enemy">
+              <div class="bond-ic">◐</div>
+              <div class="bond-b">
+                <div class="bond-t">精神天敌 · 能量黑洞</div>
+                <p>${gd.enemy}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="bh-mark">叁</span>降维打击 · 你的天赋与钱</div>
+          <div class="career-box">
+            <p><span class="c-label">核心竞争力</span>${gd.career}</p>
+            <p><span class="c-label alt">搞钱忠告</span>${gd.money}</p>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="bh-mark">肆</span>避坑锦囊 · 现世三条生存法则</div>
+          <ul class="avoid-list">
+            ${gd.avoid.map(a=>`<li><div class="avoid-t"><b>${a.t.split('：')[0]}：</b>${a.t.split('：').slice(1).join('：')}</div></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="bh-mark">伍</span>成长寄语</div>
+          <p class="no-indent">${p.growth}</p>
+        </div>
+      `;
+      box.appendChild(el);
+    });
+  });
+
+  // 回到顶部
+  const tt=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>{
+    tt.classList.toggle('show', window.scrollY>600);
+  });
+  tt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  // 打印
+  document.getElementById('printBtn').onclick=()=>window.print();
+})();
+</script>
+</body>
+</html>
