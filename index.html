@@ -49,25 +49,25 @@ button:disabled{cursor:not-allowed}
 .home-top{text-align:center}
 .home-arch{font-size:11px;font-weight:800;letter-spacing:.34em;color:var(--red);margin-bottom:20px}
 .home-brand{
-  font-family:"Songti SC","STSong",serif;
-  font-size:clamp(46px,13vw,64px);font-weight:900;letter-spacing:.12em;
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+  font-size:clamp(42px,11vw,58px);font-weight:900;letter-spacing:.1em;
   line-height:1;margin-bottom:14px;color:var(--ink);
 }
 .home-sub{
-  font-family:"Songti SC","STSong",serif;
-  font-size:clamp(19px,5vw,24px);font-weight:600;letter-spacing:.24em;
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+  font-size:clamp(17px,4.4vw,22px);font-weight:600;letter-spacing:.2em;
   color:var(--ink2);margin-bottom:32px;
 }
 .home-line{width:44px;height:2px;background:var(--red);margin:0 auto 32px;opacity:.8}
 .home-lead{
-  font-family:"Songti SC","STSong",serif;
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
   font-size:16.5px;line-height:2.1;color:var(--ink3);
   text-align:center;margin-bottom:38px;
 }
 .home-lead b{color:var(--ink);font-weight:700}
 .home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:26px}
 .hstat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 6px;text-align:center}
-.hstat b{display:block;font-family:"Songti SC",serif;font-size:24px;font-weight:900;line-height:1.1;color:var(--ink)}
+.hstat b{display:block;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:24px;font-weight:900;line-height:1.1;color:var(--ink)}
 .hstat span{display:block;font-size:11px;color:var(--mute);margin-top:5px;font-weight:600}
 .hstat:nth-child(2) b{color:var(--red)}
 .btn-primary{
@@ -110,7 +110,7 @@ button:disabled{cursor:not-allowed}
 .q-top{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.94);backdrop-filter:blur(12px);padding:14px 0 12px;border-bottom:1px solid var(--line)}
 .q-toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .q-step{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.05em}
-.q-step b{font-size:18px;color:var(--ink);font-weight:900;font-family:"Songti SC",serif}
+.q-step b{font-size:18px;color:var(--ink);font-weight:900;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
 .q-pct{font-size:12px;font-weight:800;color:var(--mute)}
 .q-pct b{color:var(--red);font-weight:900;font-size:15px}
 .q-bar{height:3px;background:var(--paper2);border-radius:3px;overflow:hidden;margin-bottom:10px}
@@ -128,18 +128,16 @@ button:disabled{cursor:not-allowed}
   padding:5px 13px;border-radius:100px;margin-bottom:16px;
 }
 .q-text{
-  font-family:"Songti SC","STSong",serif;
-  font-size:clamp(19px,4.9vw,23px);font-weight:700;
-  line-height:1.72;letter-spacing:.01em;color:var(--ink);margin-bottom:10px;
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+  font-size:clamp(17px,4.3vw,21px);font-weight:700;
+  line-height:1.75;letter-spacing:.01em;color:var(--ink);margin-bottom:10px;
 }
 .q-hint{font-size:12.5px;color:var(--mute);margin-bottom:20px}
-#qFigure{display:flex;justify-content:center;margin-bottom:20px}
-#qFigure svg{max-width:100%;height:auto}
 .opts{display:flex;flex-direction:column;gap:11px}
 .opt{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
   background:var(--card);border:1.5px solid var(--line);border-radius:12px;
-  padding:15px 15px;font-size:15px;color:var(--ink2);line-height:1.68;
+  padding:16px 16px;font-size:15px;color:var(--ink2);line-height:1.8;
   transition:all .16s;
 }
 .opt:hover{border-color:var(--line2);transform:translateY(-1px);box-shadow:var(--shadow)}
@@ -148,15 +146,13 @@ button:disabled{cursor:not-allowed}
   width:26px;height:26px;border-radius:7px;flex-shrink:0;
   display:grid;place-items:center;font-size:12px;font-weight:900;
   background:var(--paper2);color:var(--ink3);transition:all .16s;
+  margin-top:1px;
 }
 .opt.sel .opt-k{background:var(--red);color:#fff}
 .opt-main{flex:1;min-width:0}
 .opt-fig{display:block}
 .opt-fig svg{display:block;width:100%;max-width:120px;margin:0 auto 5px}
 .opt-ck{width:18px;font-size:15px;color:var(--red);font-weight:900;text-align:center;flex-shrink:0}
-.q-feedback{text-align:center;font-size:13px;font-weight:700;padding:10px;border-radius:9px;margin-top:12px}
-.q-feedback.ok{color:#2F7A4F;background:rgba(47,122,79,.09)}
-.q-feedback.no{color:#9A6B2F;background:rgba(154,107,47,.09)}
 .q-nav{display:flex;gap:11px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
 .btn-prev{
   flex:0 0 92px;padding:15px;border-radius:10px;font-size:14px;font-weight:700;
@@ -191,11 +187,11 @@ button:disabled{cursor:not-allowed}
 .tk-brand{color:rgba(246,241,231,.85)}
 .tk-no{font-family:monospace;font-size:10px;letter-spacing:.08em}
 .tk-icon{font-size:52px;line-height:1;margin:16px 0 8px;position:relative;z-index:1}
-.tk-name{font-family:"Songti SC","STSong",serif;font-size:clamp(38px,10vw,50px);font-weight:900;line-height:1.1;letter-spacing:.08em;position:relative;z-index:1}
+.tk-name{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:clamp(34px,9vw,46px);font-weight:900;line-height:1.15;letter-spacing:.06em;position:relative;z-index:1}
 .tk-en{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:rgba(246,241,231,.5);margin-top:6px;position:relative;z-index:1}
 .tk-book{font-size:13.5px;color:#D9BBA6;margin-top:12px;font-weight:700;position:relative;z-index:1}
 .tk-quote{
-  font-family:"Songti SC",serif;font-size:15px;line-height:1.8;font-style:italic;
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:15px;line-height:1.8;font-style:italic;
   color:rgba(246,241,231,.9);margin-top:16px;padding-left:14px;
   border-left:2px solid rgba(168,68,58,.7);position:relative;z-index:1;
 }
@@ -205,21 +201,21 @@ button:disabled{cursor:not-allowed}
   display:flex;align-items:baseline;gap:9px;margin-top:20px;padding-top:16px;
   border-top:1px solid rgba(246,241,231,.14);position:relative;z-index:1;
 }
-.reso-num{font-family:"Songti SC",serif;font-size:34px;font-weight:900;color:var(--paper);line-height:1}
+.reso-num{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:34px;font-weight:900;color:var(--paper);line-height:1}
 .reso-num span{font-size:16px;margin-left:1px}
 .reso-label{font-size:11.5px;color:rgba(246,241,231,.5);font-weight:700;letter-spacing:.08em}
 
 .verdict{
   background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);
   border-radius:var(--rm);padding:18px 20px;font-size:15px;line-height:1.95;
-  color:var(--ink2);margin-top:18px;font-family:"Songti SC",serif;
+  color:var(--ink2);margin-top:18px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
 }
 .verdict b{color:var(--ink);font-weight:800}
 
 /* 通用 section */
 .sec{padding:26px 0 4px}
 .sec-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--red);margin-bottom:7px}
-.sec h2{font-family:"Songti SC",serif;font-size:24px;font-weight:900;letter-spacing:.02em;margin:0 0 7px;line-height:1.3;color:var(--ink)}
+.sec h2{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:24px;font-weight:900;letter-spacing:.02em;margin:0 0 7px;line-height:1.3;color:var(--ink)}
 .sec>p.intro{font-size:13.5px;color:var(--ink3);margin:0 0 16px;line-height:1.8}
 
 /* 雷达 */
@@ -236,11 +232,11 @@ button:disabled{cursor:not-allowed}
 /* 核心三维 */
 .core-list{display:flex;flex-direction:column;gap:10px}
 .core-card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--rm);padding:15px 16px}
-.cc-rank{font-family:"Songti SC",serif;font-size:22px;font-weight:900;color:var(--line2);line-height:1;flex-shrink:0}
+.cc-rank{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:22px;font-weight:900;color:var(--line2);line-height:1;flex-shrink:0}
 .cc-main{flex:1;min-width:0}
 .cc-title{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px;color:var(--ink)}
 .cc-ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px}
-.cc-score{margin-left:auto;font-family:"Songti SC",serif;font-size:19px;font-weight:900;color:var(--red)}
+.cc-score{margin-left:auto;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:19px;font-weight:900;color:var(--red)}
 .cc-tag{font-size:11px;color:var(--ink3);margin:5px 0 8px;font-weight:700}
 .cc-main p{font-size:13px;color:var(--ink3);margin:0;line-height:1.8}
 
@@ -248,12 +244,12 @@ button:disabled{cursor:not-allowed}
 .formula-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
 .fc-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;margin-bottom:18px}
 .fc-word{
-  font-family:"Songti SC",serif;font-size:clamp(17px,4.6vw,21px);font-weight:900;color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:clamp(17px,4.6vw,21px);font-weight:900;color:var(--ink);
   padding:8px 15px;background:rgba(168,68,58,.09);border-radius:8px;white-space:nowrap;
 }
 .fc-word.sub{background:rgba(27,42,65,.07)}
 .fc-plus{font-size:17px;color:var(--red);font-weight:900;flex-shrink:0}
-.fc-desc{font-size:14px;line-height:1.95;color:var(--ink2);font-family:"Songti SC",serif;text-align:center}
+.fc-desc{font-size:14px;line-height:1.95;color:var(--ink2);font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;text-align:center}
 .fc-desc b{color:var(--ink);font-weight:800}
 .fc-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .fc-tag{font-size:12px;font-weight:800;color:var(--red);background:rgba(168,68,58,.1);padding:6px 14px;border-radius:100px}
@@ -262,7 +258,7 @@ button:disabled{cursor:not-allowed}
 /* 当代共鸣 */
 .echo-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .echo-quote{
-  font-family:"Songti SC",serif;font-size:16px;line-height:2.05;color:var(--ink2);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:16px;line-height:2.05;color:var(--ink2);
   padding:22px 22px 18px;background:linear-gradient(180deg,rgba(168,68,58,.045),transparent);
 }
 .echo-note{padding:0 22px 20px}
@@ -286,25 +282,25 @@ button:disabled{cursor:not-allowed}
 .scene-card{background:linear-gradient(165deg,#22324C,#1B2A41);color:var(--paper);border-radius:20px;padding:24px 22px;position:relative;overflow:hidden}
 .scene-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 90%,rgba(168,68,58,.26),transparent 52%);pointer-events:none}
 .scene-book{position:relative;z-index:1;margin-bottom:18px}
-.sb-title{font-family:"Songti SC",serif;font-size:24px;font-weight:900;letter-spacing:.04em}
+.sb-title{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:24px;font-weight:900;letter-spacing:.04em}
 .sb-author{font-size:12px;color:rgba(246,241,231,.5);margin-top:5px;font-weight:700;letter-spacing:.06em}
-.scene-text{font-family:"Songti SC",serif;font-size:15px;line-height:2.05;color:rgba(246,241,231,.92);position:relative;z-index:1}
+.scene-text{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:15px;line-height:2.05;color:rgba(246,241,231,.92);position:relative;z-index:1}
 .scene-role{margin-top:18px;padding-top:15px;border-top:1px solid rgba(246,241,231,.14);font-size:12.5px;color:rgba(246,241,231,.55);position:relative;z-index:1}
 .scene-role b{color:#D9BBA6;font-weight:800}
 
 /* 书单 */
 .book-list{display:flex;flex-direction:column;gap:10px}
 .book-card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--rm);padding:16px}
-.bk-no{font-family:"Songti SC",serif;font-size:17px;font-weight:900;color:var(--line2);flex-shrink:0;line-height:1.4}
+.bk-no{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:17px;font-weight:900;color:var(--line2);flex-shrink:0;line-height:1.4}
 .bk-main{flex:1;min-width:0}
-.bk-title{font-family:"Songti SC",serif;font-size:16px;font-weight:800;color:var(--ink)}
+.bk-title{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:16px;font-weight:800;color:var(--ink)}
 .bk-author{font-size:11.5px;color:var(--mute);margin:3px 0 8px;font-weight:700}
 .bk-why{font-size:13px;color:var(--ink3);line-height:1.8;margin:0}
 
 /* 成长 */
 .grow-card{display:flex;gap:14px;background:rgba(168,68,58,.055);border:1px solid rgba(168,68,58,.18);border-radius:var(--rm);padding:18px}
 .grow-ic{font-size:26px;flex-shrink:0}
-.grow-card p{font-size:14px;line-height:1.95;color:var(--ink2);margin:0;font-family:"Songti SC",serif}
+.grow-card p{font-size:14px;line-height:1.95;color:var(--ink2);margin:0;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
 .grow-extra{margin-top:11px;display:flex;flex-direction:column;gap:9px}
 .gx-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
 .gx-item b{display:block;font-size:11.5px;font-weight:900;color:var(--red);letter-spacing:.06em;margin-bottom:5px}
@@ -334,12 +330,39 @@ button:disabled{cursor:not-allowed}
 .notice-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 18px}
 .notice-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px dashed var(--line)}
 .notice-item:last-child{border-bottom:none}
-.ni-k{font-family:"Songti SC",serif;font-size:14px;font-weight:900;color:var(--red);flex-shrink:0;line-height:1.6}
+.ni-k{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:14px;font-weight:900;color:var(--red);flex-shrink:0;line-height:1.6}
 .ni-body{min-width:0}
 .ni-body b{font-size:13.5px;font-weight:900;line-height:1.5;display:block;color:var(--ink)}
 .ni-body p{font-size:12.5px;color:var(--ink3);line-height:1.8;margin:6px 0 0}
 
 /* 重新测试 */
+/* 深度指南入口 */
+.guide-entry{
+  display:block;position:relative;overflow:hidden;text-decoration:none;
+  background:linear-gradient(165deg,#22324C,#1B2A41);color:var(--paper);
+  border-radius:20px;padding:26px 24px 22px;
+  box-shadow:0 22px 46px -26px rgba(27,42,65,.85);
+  transition:transform .2s,box-shadow .2s;
+}
+.guide-entry:hover{transform:translateY(-3px);box-shadow:0 28px 54px -26px rgba(27,42,65,.95)}
+.ge-glow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 86% 8%,rgba(168,68,58,.34),transparent 48%)}
+.ge-top{display:flex;align-items:center;gap:9px;margin-bottom:16px;position:relative;z-index:1}
+.ge-icon{font-size:22px;line-height:1}
+.ge-badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:rgba(246,241,231,.7);
+  background:rgba(168,68,58,.28);padding:4px 10px;border-radius:100px}
+.ge-title{font-size:22px;font-weight:900;line-height:1.45;letter-spacing:.02em;position:relative;z-index:1}
+.ge-desc{font-size:13.5px;line-height:1.95;color:rgba(246,241,231,.72);margin:14px 0 0;position:relative;z-index:1}
+.ge-mini{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;position:relative;z-index:1}
+.ge-mini span{font-size:11.5px;font-weight:700;color:rgba(246,241,231,.82);
+  background:rgba(255,255,255,.08);padding:5px 11px;border-radius:7px}
+.ge-cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+  font-size:14.5px;font-weight:700;color:#fff;background:var(--red);
+  padding:11px 22px;border-radius:8px;position:relative;z-index:1}
+.ge-cta span{transition:transform .2s}
+.guide-entry:hover .ge-cta span{transform:translateX(4px)}
+.ge-note{text-align:center;font-size:11.5px;color:var(--mute);margin:13px 0 0}
+
 .result-restart{text-align:center;padding:34px 0 12px}
 .result-restart button{
   background:var(--ink);color:var(--paper);font-size:16px;font-weight:800;
@@ -356,7 +379,7 @@ button:disabled{cursor:not-allowed}
   #p0{justify-content:center}
   .home-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
   .home-top,.home-lead,.home-stats,.btn-primary,.home-hint{text-align:left}
-  .home-brand{font-size:76px}
+  .home-brand{font-size:68px}
   .home-sub{font-size:26px}
   .home-line{margin:0 0 30px}
   .home-lead{text-align:left;max-width:460px}
@@ -441,8 +464,8 @@ button:disabled{cursor:not-allowed}
       <h4>测试前，请先读懂这些</h4>
       <ul>
         <li><i>1</i><span><b>独立完成：</b>凭真实感觉作答，结果才像你自己</span></li>
-        <li><i>2</i><span><b>能力题要认真：</b>图形题与逻辑题有对错，凭直觉会吃亏</span></li>
-        <li><i>3</i><span><b>没有标准答案：</b>人格题别想"哪个更好"，选最像你的</span></li>
+        <li><i>2</i><span><b>别想太久：</b>每题都是情境选择，第一反应通常最准</span></li>
+        <li><i>3</i><span><b>没有对错：</b>不必挑"看起来更好"的答案，选最像你的</span></li>
         <li><i>4</i><span><b>本地计算：</b>所有答案只保存在你的设备，不上传</span></li>
       </ul>
     </div>
@@ -471,7 +494,6 @@ button:disabled{cursor:not-allowed}
       <span class="q-tag" id="qTag"></span>
       <div class="q-text" id="qText"></div>
       <div class="q-hint" id="qHint"></div>
-      <div id="qFigure"></div>
       <div class="opts" id="qOpts"></div>
       <div class="q-nav">
         <button class="btn-prev" id="btnPrev">上一题</button>
@@ -801,270 +823,293 @@ const PROTOS = {
 /* ===== 02-questions.js ===== */
 /* ============================================================
    书灵 · 45 道原创题
-   题型：
-     - 自评题（默认）：每题一个意象场景 + 4 个选项，按契合度计 4/3/2/1
-     - figure 图形题：figure 为题干 SVG，opts[].svg 为选项图形，答对 4 分
-     - logic  逻辑题：文字推理，答对 4 分
-   每题归属一个主维度，维度分布：A4 B4 C3 D4 E4 F3 G4 H3 I4 J4 K4 L4 = 45
+   全部为情境选择题：每个选项 30–55 字，带文学意象与心理层次
+   每题归属一个主维度，选项按契合度计 4/3/2/1 分
+   维度分布：A4 B4 C3 D4 E4 F3 G4 H3 I4 J4 K4 L4 = 45
    ============================================================ */
 
 const QUESTIONS = [
   /* ---------- A 赤诚 4题 ---------- */
-  {q:'一个新认识的朋友开口向你借一笔不算小的钱，理由是家里出了急事，你几乎无法核实。你会？',dim:'A',opts:[
-    {t:'先借给他，人到了难处，总要有人信他一次',v:4},
-    {t:'问清细节，能帮就帮，但会留个心',v:3},
-    {t:'找个理由婉拒，心里有点过意不去',v:2},
-    {t:'直接拒绝，现在这种事太多了',v:1}]},
-  {q:'你努力了很久的一件事，最后没成。别人安慰你"至少学到的经验是你的"，你心里真实的反应是？',dim:'A',opts:[
-    {t:'还是愿意相信好事，下次依然会全力去做',v:4},
-    {t:'难过一阵，但很快又能燃起来',v:3},
-    {t:'开始怀疑努力到底有没有用',v:2},
-    {t:'以后不再投入这么多感情了',v:1}]},
-  {q:'同事把一个明显是他的锅推到你头上，当着大家的面。你会？',dim:'A',opts:[
-    {t:'当场说清，但语气尽量不带刺',v:3},
-    {t:'先不争，事后私下跟他讲明白',v:2},
-    {t:'算了，吃点亏就吃点亏，不想计较',v:1},
-    {t:'心里反而替他难受：他大概也有难处',v:4}]},
-  {q:'下面哪句话最像你心里真正信的？',dim:'A',opts:[
-    {t:'"人这一辈子，总要真心实意地爱点什么。"',v:4},
-    {t:'"先顾好自己，才有力气顾别人。"',v:3},
-    {t:'"凡事留一手，不吃亏。"',v:2},
-    {t:'"谁也靠不住，只能靠自己。"',v:1}]},
+  {q:'一个才认识不久的朋友向你借钱，说是家里出了急事，你几乎无从核实。挂掉电话的那一刻，你心里最先冒出来的念头是——',dim:'A',opts:[
+    {t:'人活一世谁没个难处，我先信他这一次；就算被骗，也只是我被骗，而不是他走投无路时无人可求。',v:4},
+    {t:'先问清楚到底出了什么事、需要多少，能帮的我一定帮，只是心里会悄悄记一笔。',v:3},
+    {t:'找个温和的理由推掉，挂了电话又有点过意不去，反复想自己是不是太冷。',v:2},
+    {t:'这些年这种事见得太多了，客气两句就结束，人心经不起试探。',v:1}]},
+
+  {q:'你花了很久去做一件事，最后还是没成。别人拍着你的肩说"至少经验是你的"，你嘴上应着，心里真实的回响是——',dim:'A',opts:[
+    {t:'难过归难过，但我还是愿意相信下一次会不一样；这份愿意，是我身上最不打算丢的东西。',v:4},
+    {t:'低落一阵子，睡两觉、走走路，那点火苗又能自己燃起来。',v:3},
+    {t:'忍不住开始怀疑：这么用力到底值不值得，是不是我一开始就错了。',v:2},
+    {t:'以后不再把事情看得那么重了，掏心掏肺的代价太大。',v:1}]},
+
+  {q:'同事把一个明显是他的疏漏推到你头上，当着所有人的面。那一刻，你身体里升起的第一种反应是——',dim:'A',opts:[
+    {t:'有点委屈，但转念竟替他难受：一个人要到什么地步，才需要这样急着把责任推出去。',v:4},
+    {t:'当场把事实说清楚，语气尽量不带刺，我不想让谁难堪。',v:3},
+    {t:'先不争，等场面散了，再私下跟他讲明白。',v:2},
+    {t:'算了，吃点亏就吃点亏，为这点事撕破脸不值得。',v:1}]},
+
+  {q:'如果只能把这辈子活成一句话，你更愿意是下面哪一句？',dim:'A',opts:[
+    {t:'"我来过，我认真地爱过一些人，也被一些人认真地爱过。"',v:4},
+    {t:'"我把该做的事做好了，没给谁添麻烦。"',v:3},
+    {t:'"我尽量没让自己吃亏，也尽量没亏欠别人。"',v:2},
+    {t:'"我学会了一个人，谁也不必麻烦谁。"',v:1}]},
 
   /* ---------- B 孤高 4题 ---------- */
-  {q:'一群人聚餐，聊的话题你完全不感兴趣，甚至有点看不惯。你会？',dim:'B',opts:[
-    {t:'安静吃自己的，不附和，也不拆台',v:3},
-    {t:'找个理由提前走，不勉强自己陪笑',v:4},
-    {t:'跟着附和几句，场面过得去就行',v:2},
-    {t:'努力融入，怕被当成不合群',v:1}]},
-  {q:'你做了一个自认为对的决定，所有人都不理解，包括亲近的人。你会？',dim:'B',opts:[
-    {t:'坚持自己，不需要谁来懂',v:4},
-    {t:'表面不动摇，心里其实很煎熬',v:3},
-    {t:'反复解释，希望至少有人支持',v:2},
-    {t:'动摇，最后按大家的意思改',v:1}]},
-  {q:'你更受不了下面哪一种处境？',dim:'B',opts:[
-    {t:'被人当众看轻、下不来台',v:4},
-    {t:'长时间一个人，没人说话',v:3},
-    {t:'做着没有意义又重复的事',v:2},
-    {t:'口袋里一分钱都没有',v:1}]},
-  {q:'在需要求人办事的时候，你的真实状态更像？',dim:'B',opts:[
-    {t:'宁可想别的办法，也尽量不开口',v:4},
-    {t:'能自己扛就自己扛，实在不行才求',v:3},
-    {t:'该求就求，这不丢人',v:2},
-    {t:'很自然，求人办事很正常',v:1}]},
+  {q:'一桌人吃饭，聊的话题你毫无兴趣，甚至隐约有些看不惯。你坐在那里，多半是——',dim:'B',opts:[
+    {t:'安静吃自己的，不附和也不拆台；我的沉默，就是我不参与的姿态。',v:3},
+    {t:'找个恰当的理由提前离席，我宁可得罪一场饭局，也不愿意陪笑到散场。',v:4},
+    {t:'跟着应和几句，场面过得去就好，何必让谁不痛快。',v:2},
+    {t:'努力找话题融进去，我怕那种被撇在一边的感觉。',v:1}]},
+
+  {q:'你做了一个自己认准的决定，身边所有人都不理解，连最亲近的人也劝你回头。你会——',dim:'B',opts:[
+    {t:'继续走，不需要谁来懂；有些路本就是一个人走的，解释了反而显得心虚。',v:4},
+    {t:'嘴上不动摇，回到房间却翻来覆去想：是不是真的只有我一个人这么看。',v:3},
+    {t:'一遍遍解释，哪怕只求有一个人能站在我这边。',v:2},
+    {t:'动摇到最后，还是按大家的意思改了。',v:1}]},
+
+  {q:'下面几种处境，哪一种最让你难以忍受？',dim:'B',opts:[
+    {t:'被当众看轻、下不来台，那种尊严被踩在地上的感觉。',v:4},
+    {t:'很长一段时间没有任何可以说心里话的人。',v:3},
+    {t:'每天重复做毫无意义的琐事，看不到尽头。',v:2},
+    {t:'口袋空空，想做什么都被现实拦住。',v:1}]},
+
+  {q:'不得不开口求人办事的时候，你真实的状态更像——',dim:'B',opts:[
+    {t:'宁愿自己多绕十条弯路，也不愿在那个人面前低一次头。',v:4},
+    {t:'能自己扛就自己扛，实在扛不动了，才极不情愿地开口。',v:3},
+    {t:'该求就求，低头不是丢人，把事情办成才要紧。',v:2},
+    {t:'很自然，人与人本来就互相麻烦。',v:1}]},
 
   /* ---------- C 忍韧 3题 ---------- */
-  {q:'你已经连续几个月做一件看不到回报的事，身边人都劝你放弃。你会？',dim:'C',opts:[
-    {t:'继续做，我知道自己在等什么',v:4},
-    {t:'再撑一段时间，不行再说',v:3},
-    {t:'开始动摇，可能真的该停了',v:2},
-    {t:'早就放弃了，何必耗着',v:1}]},
-  {q:'一件很重的打击落到你头上，你的第一反应通常是？',dim:'C',opts:[
-    {t:'先沉默地扛住，该干嘛干嘛',v:4},
-    {t:'难受，但会一点点把自己捡回来',v:3},
-    {t:'需要很久才能缓过来',v:2},
-    {t:'整个人塌掉，什么都做不了',v:1}]},
-  {q:'观察下面这个由 9 个小方格组成的 3×3 网格，其中一共藏着多少个正方形？（大小都算）',dim:'C',type:'figure',
-   figure:`<svg viewBox="0 0 120 120" width="150" height="150"><rect x="10" y="10" width="100" height="100" fill="none" stroke="#1B2A41" stroke-width="3"/><line x1="43" y1="10" x2="43" y2="110" stroke="#1B2A41" stroke-width="2"/><line x1="77" y1="10" x2="77" y2="110" stroke="#1B2A41" stroke-width="2"/><line x1="10" y1="43" x2="110" y2="43" stroke="#1B2A41" stroke-width="2"/><line x1="10" y1="77" x2="110" y2="77" stroke="#1B2A41" stroke-width="2"/></svg>`,
-   opts:[{t:'9 个',v:1},{t:'10 个',v:1},{t:'14 个',v:4},{t:'16 个',v:1}]},
+  {q:'你已经在做一件事上耗了很久，回报迟迟不来，身边人一个接一个劝你放弃。你会——',dim:'C',opts:[
+    {t:'继续做下去。我不是不知道辛苦，我只是心里清楚自己在等什么。',v:4},
+    {t:'再撑一段吧，撑到撑不动为止。',v:3},
+    {t:'开始动摇：也许他们是对的，也许我真该停了。',v:2},
+    {t:'早就停了，何必把时间砸进一个看不到底的地方。',v:1}]},
+
+  {q:'一记很重的打击落到你头上，那天晚上你一个人待着。你的第一反应是——',dim:'C',opts:[
+    {t:'不哭也不说，就那样坐着，把这件事咽下去；明天该干嘛还干嘛。',v:4},
+    {t:'允许自己难受一晚，然后一点点把自己捡回来。',v:3},
+    {t:'要缓很久，可能好几个星期都提不起劲。',v:2},
+    {t:'整个人像塌了，什么都做不了，连起床都难。',v:1}]},
+
+  {q:'连着几个月加班，家里的事也没人搭手，两边一起压过来。你多半会——',dim:'C',opts:[
+    {t:'咬着牙一件件做完，很少跟人诉苦；说了也没用，不如省点力气。',v:4},
+    {t:'心里堵得慌，但还是硬着头皮顶，偶尔在深夜偷偷崩溃一下。',v:3},
+    {t:'明显撑不住，情绪和状态一起垮下来。',v:2},
+    {t:'这种日子我一天都过不下去，早跑了。',v:1}]},
 
   /* ---------- D 机锋 4题 ---------- */
-  {q:'开会时有人提了一套听起来很漂亮、其实站不住脚的方案，全场都在点头。你会？',dim:'D',opts:[
-    {t:'当场把关键漏洞点出来，怕大家被带偏',v:4},
-    {t:'会后私下提醒一下负责人',v:3},
-    {t:'心里知道不对，但不做声',v:2},
-    {t:'跟着点头，反正不关我事',v:1}]},
-  {q:'两个人吵架，你听了几句就明白问题出在哪。你会？',dim:'D',opts:[
-    {t:'一句话点破真正的症结，让双方愣住',v:4},
-    {t:'先让他们说完，再条理清楚地分析',v:3},
-    {t:'先安抚情绪，道理回头再说',v:2},
-    {t:'赶紧躲开，别惹麻烦',v:1}]},
-  {q:'观察下面这个数列，括号里应填入哪个数字？\n\n3、4、6、9、13、（　）',dim:'D',type:'logic',opts:[
-    {t:'17',v:1},{t:'18',v:4},{t:'19',v:1},{t:'20',v:1}]},
-  {q:'生活里，你最容易一眼看穿的往往是？',dim:'D',opts:[
-    {t:'别人话里没明说的真实意图',v:4},
-    {t:'一件事背后的因果关系',v:3},
-    {t:'别人情绪的细微变化',v:2},
-    {t:'说实话，我常常后知后觉',v:1}]},
+  {q:'会上有人提了一套听起来极其漂亮、细想却站不住脚的方案，满场都在点头。你坐在下面——',dim:'D',opts:[
+    {t:'等他说完，把那个致命的漏洞一句话点出来；我不能眼看一群人被一个漂亮的空壳带偏。',v:4},
+    {t:'当场不说，散会后私下提醒负责人一句，点到为止。',v:3},
+    {t:'心里门儿清，嘴上不吭声，反正说了也未必有人听。',v:2},
+    {t:'跟着点头就好，这种事轮不到我操心。',v:1}]},
+
+  {q:'两个人吵架，你听了三四句就明白真正的问题出在哪儿。你会——',dim:'D',opts:[
+    {t:'一句戳破那个谁都没说出口的症结，让两个人都愣在那儿。',v:4},
+    {t:'先让他们把话说完，再一条一条把逻辑捋清楚。',v:3},
+    {t:'先安抚情绪，道理留到以后慢慢讲。',v:2},
+    {t:'赶紧退到一边，这种浑水不淌为好。',v:1}]},
+
+  {q:'有人对你格外热情，好话说了一箩筐。你心里的第一反应通常是——',dim:'D',opts:[
+    {t:'无事献殷勤，先不动声色地看着，他到底想从我这里拿到什么。',v:4},
+    {t:'听着受用，但心里悄悄留了一道门，没全信。',v:3},
+    {t:'人家一片真心，我若疑心反倒显得自己小气。',v:2},
+    {t:'我一般听不出这里头还有什么别的意思。',v:1}]},
+
+  {q:'生活里，你最容易一眼看穿的是——',dim:'D',opts:[
+    {t:'别人话里那些没明说的真实意图，越是绕，我看得越清楚。',v:4},
+    {t:'一件事背后那条若隐若现的因果线，为什么最后会变成这样。',v:3},
+    {t:'别人情绪上那些细微的起伏，谁今天不太对劲，我感觉得到。',v:3},
+    {t:'说实话，我常常是最后一个反应过来的。',v:1}]},
 
   /* ---------- E 理想 4题 ---------- */
-  {q:'有一份工作，薪水很高但你打心底不认同它在做的事。你会？',dim:'E',opts:[
-    {t:'不会去，钱再多也过不了自己那关',v:4},
-    {t:'会犹豫很久，最后还是倾向不去',v:3},
-    {t:'先干着，理想以后再说',v:2},
-    {t:'当然去，理想不能当饭吃',v:1}]},
-  {q:'你心里是不是一直存着一个"想让世界变好一点"的念头？',dim:'E',opts:[
-    {t:'是，而且我为它真的在做点什么',v:4},
-    {t:'有，但大多停留在想一想',v:3},
-    {t:'偶尔会有，很快就被现实压下去了',v:2},
-    {t:'没有，把自己的日子过好就不错了',v:1}]},
-  {q:'如果给你足够的钱，不用再为生计发愁，你会做什么？',dim:'E',opts:[
-    {t:'去做一件一直觉得"值得但没钱做"的事',v:4},
-    {t:'去学一样纯粹出于喜欢的东西',v:3},
-    {t:'好好休息、环游世界',v:2},
-    {t:'还是照常生活，钱存着更安心',v:1}]},
-  {q:'看到社会上某件不公的事，你通常？',dim:'E',opts:[
-    {t:'会想为它做点什么，哪怕很小',v:4},
-    {t:'会转发、会讨论，让更多人看到',v:3},
-    {t:'心里愤愤不平，但不会行动',v:2},
-    {t:'看多了，有点麻木',v:1}]},
+  {q:'有一份工作，薪水高得让人眼红，但它在做的事，你打心底不认同。你会——',dim:'E',opts:[
+    {t:'不去。钱能解决很多事，但解决不了我每天醒来就厌恶自己这件事。',v:4},
+    {t:'会犹豫很久，反复权衡，最后还是倾向不去。',v:3},
+    {t:'先干着吧，理想这种东西，等有了底气再谈。',v:2},
+    {t:'当然去。理想不能当饭吃，先把日子过好再说。',v:1}]},
+
+  {q:'你心里是不是一直存着一个"想让这个世界好一点点"的念头？',dim:'E',opts:[
+    {t:'是，而且我不只是想想——我真的为它做过一些事，哪怕很小、没什么人知道。',v:4},
+    {t:'有，但大多时候它只是停在心里，没能落地。',v:3},
+    {t:'偶尔会冒出来，很快又被眼前的现实按下去。',v:2},
+    {t:'没有。能把自己这一摊日子过好，就已经很不容易了。',v:1}]},
+
+  {q:'如果从明天起你再也不必为生计发愁，手里有花不完的钱，你第一件想做的事是——',dim:'E',opts:[
+    {t:'去做那件我一直觉得"值得做、但明知不赚钱"的事。',v:4},
+    {t:'去学一样纯粹因为喜欢、和谋生毫无关系的东西。',v:3},
+    {t:'好好歇一歇，到处走走看看，把这些年欠自己的都补上。',v:2},
+    {t:'其实也没什么变化，钱留着，日子照旧过，心里才踏实。',v:1}]},
+
+  {q:'看到社会上某件明显不公的事，你的第一反应是——',dim:'E',opts:[
+    {t:'心里像被什么顶了一下，忍不住想：我能为它做点什么，哪怕只是一点点。',v:4},
+    {t:'转出去、说几句，让更多人看到，至少不装作没发生。',v:3},
+    {t:'愤愤不平一阵，然后什么也没做。',v:2},
+    {t:'这种事太多了，看多了也就麻木了。',v:1}]},
 
   /* ---------- F 世故 3题 ---------- */
-  {q:'你需要在两个立场相反的人之间周旋，两边都不能得罪。你会？',dim:'F',opts:[
-    {t:'看准时机，说两边都想听又都不吃亏的话',v:4},
-    {t:'尽量讲道理，让他们各退一步',v:3},
-    {t:'谁都不得罪，能躲就躲',v:2},
-    {t:'直来直去，谁对站谁',v:1}]},
-  {q:'你发现一件事如果照实说会让所有人都不痛快，但瞒着对谁都没坏处。你会？',dim:'F',opts:[
-    {t:'选择不说，有些真相没必要非得捅破',v:4},
-    {t:'看场合，该说的时候再说',v:3},
-    {t:'憋不住，还是会说出来',v:2},
-    {t:'一定说出来，我不藏事',v:1}]},
-  {q:'在一场需要争取资源的场合，你的状态更像？',dim:'F',opts:[
-    {t:'清楚每个人要什么，知道怎么谈成',v:4},
-    {t:'能谈，但不太会绕弯子',v:3},
-    {t:'不太擅长，容易被人绕进去',v:2},
-    {t:'最烦这种场合，能不去就不去',v:1}]},
+  {q:'你需要在两个立场完全相反、又都得罪不起的人之间周旋。你会——',dim:'F',opts:[
+    {t:'看准时机，说几句两边听着都舒服、却又都不吃亏的话，把场面稳住。',v:4},
+    {t:'尽量讲道理，让他们各让一步，谁也不至于太难看。',v:3},
+    {t:'谁都不得罪，能躲就躲，躲不过就打个哈哈。',v:2},
+    {t:'直来直去，谁有理我站谁，哪怕得罪人。',v:1}]},
+
+  {q:'你发现一件事：照实说会让所有人都不痛快，瞒着却对谁都没有害处。你会——',dim:'F',opts:[
+    {t:'选择不说。有些真相没必要非得捅破，让人好过一点，也是一种善意。',v:4},
+    {t:'看场合和对象，该说的时候再说，不该说的时候一个字都不多。',v:3},
+    {t:'憋不住，还是会说出来，我这人藏不住事。',v:2},
+    {t:'一定说。瞒着就是虚伪，我宁可让人不痛快。',v:1}]},
+
+  {q:'在一场需要争取资源的场合，你的状态更像——',dim:'F',opts:[
+    {t:'心里清楚在场每个人想要什么、怕什么，也知道该怎么把话说到点子上。',v:4},
+    {t:'能谈，但不太会绕弯子，直来直往容易吃亏。',v:3},
+    {t:'不太擅长这种场面，常常被人三两句就绕进去。',v:2},
+    {t:'最烦这种场合，能推就推，推不掉就熬着。',v:1}]},
 
   /* ---------- G 炽情 4题 ---------- */
-  {q:'你很喜欢一个人，但对方态度一直不明确。你会？',dim:'G',opts:[
-    {t:'直接表白，行就行，不行就痛快放下',v:4},
-    {t:'找机会试探，差不多了再说',v:3},
-    {t:'慢慢等，等对方先表示',v:2},
-    {t:'算了，怕受伤，还是别投入了',v:1}]},
-  {q:'当你真的在意一件事时，你的投入程度是？',dim:'G',opts:[
-    {t:'全部身心扑上去，可以不顾一切',v:4},
-    {t:'全力以赴，但会留一点余地',v:3},
-    {t:'尽力而为，但不会太拼',v:2},
-    {t:'点到为止，不让自己太累',v:1}]},
-  {q:'回想一下，你有没有为某个人或某件事"痛痛快快地疯狂过一次"？',dim:'G',opts:[
-    {t:'有，而且我不后悔',v:4},
-    {t:'有过，现在想想有点后怕',v:3},
-    {t:'好像没有，我比较克制',v:2},
-    {t:'从来没有，也不想要',v:1}]},
-  {q:'如果你和一个人彻底闹翻了，你会？',dim:'G',opts:[
-    {t:'断了就断得干干净净，绝不拖泥带水',v:4},
-    {t:'很痛，但会选择不再联系',v:3},
-    {t:'过一阵子可能还会心软',v:2},
-    {t:'很快就算了，没什么过不去的',v:1}]},
+  {q:'你很喜欢一个人，可对方的态度一直若即若离、从不明说。你会——',dim:'G',opts:[
+    {t:'直接摊开问个明白：行就行，不行我就痛痛快快放下，最受不了这种吊着。',v:4},
+    {t:'找机会慢慢试探，等到有几分把握了再开口。',v:3},
+    {t:'就这么耗着，等对方先表态，我怕先开口就输了。',v:2},
+    {t:'算了，怕受伤，还是别投入太深了。',v:1}]},
+
+  {q:'当你真的在意一件事时，你的投入通常是——',dim:'G',opts:[
+    {t:'整个人扑进去，可以不吃不睡，别人看着都觉得我疯了。',v:4},
+    {t:'全力以赴，但心里会给自己留一条退路。',v:3},
+    {t:'尽力而为，但不会真的把自己搭进去。',v:2},
+    {t:'点到为止，我很少为什么事真正上头。',v:1}]},
+
+  {q:'回想这些年，你有没有为某个人、或某件事，痛痛快快、不顾一切地疯狂过一次？',dim:'G',opts:[
+    {t:'有，而且我从没后悔过；哪怕重来一次，我还是会那样做。',v:4},
+    {t:'有过，如今想想有点后怕，但不后悔。',v:3},
+    {t:'好像没有。我一直比较克制，很少让自己失控。',v:2},
+    {t:'从来没有，我也不想要那种失控的感觉。',v:1}]},
+
+  {q:'如果你和一个人彻底闹翻了，往后你会——',dim:'G',opts:[
+    {t:'断了就断得干干净净，不回头、不留话、不给自己留任何余地。',v:4},
+    {t:'很痛，但还是会选择不再联系。',v:3},
+    {t:'过一阵子心一软，可能又忍不住去和解。',v:2},
+    {t:'很快就翻篇了，第二天醒来，好像什么也没发生过。',v:1}]},
 
   /* ---------- H 澄明 3题 ---------- */
-  {q:'身边所有人都在为某件事焦虑，抢着去做。你会？',dim:'H',opts:[
-    {t:'先看看这事跟自己到底有没有关系',v:4},
-    {t:'也会跟着有点急，但不会乱',v:3},
-    {t:'很容易被气氛带着一起焦虑',v:2},
-    {t:'必须跟上，慢了就怕被落下',v:1}]},
-  {q:'你对"简单生活"的态度是？',dim:'H',opts:[
-    {t:'向往，而且已经在过这样的日子',v:4},
-    {t:'向往，只是暂时还做不到',v:3},
-    {t:'觉得太无聊，还是热闹点好',v:2},
-    {t:'简单就是没本事，能折腾才叫活',v:1}]},
-  {q:'一件小事让你一整天都不太顺，到了晚上你会？',dim:'H',opts:[
-    {t:'睡一觉就过去了，不值得带到明天',v:4},
-    {t:'会想想，但能放下',v:3},
-    {t:'越想越堵，翻来覆去',v:2},
-    {t:'会一直记着，很久都过不去',v:1}]},
+  {q:'身边所有人都在为同一件事焦虑、抢着往前挤。你站在人群里——',dim:'H',opts:[
+    {t:'先退半步，看看这件事到底跟我有没有关系；大多数热闹，其实跟我无关。',v:4},
+    {t:'也会跟着有些着急，但心里那根弦不至于乱。',v:3},
+    {t:'很容易被这股气氛卷进去，跟着一起慌。',v:2},
+    {t:'必须跟上，慢一步就怕自己被落下。',v:1}]},
+
+  {q:'说到"简单的生活"，你的态度是——',dim:'H',opts:[
+    {t:'向往，而且我已经在这样过了；东西够用就好，日子清清爽爽最舒服。',v:4},
+    {t:'向往，只是眼下还做不到，总有放不下的东西。',v:3},
+    {t:'听着挺美，真过起来大概会闷得慌，我还是喜欢热闹。',v:2},
+    {t:'简单就是没本事吧，能折腾、能往上爬，才叫活得漂亮。',v:1}]},
+
+  {q:'一件小事让你一整天都不太顺，到了晚上躺下，你会——',dim:'H',opts:[
+    {t:'睡一觉就过去了，不值得带到明天；天大的事，明天太阳照样升起。',v:4},
+    {t:'会想一想，但想完就放下了。',v:3},
+    {t:'越想越堵，翻来覆去睡不着。',v:2},
+    {t:'会在心里反复重播，很久很久都过不去。',v:1}]},
 
   /* ---------- I 叛逆 4题 ---------- */
-  {q:'一条规定明显不合理，但所有人都默默遵守。你会？',dim:'I',opts:[
-    {t:'当面提出质疑，问这条规定依据是什么',v:4},
-    {t:'按规定做，但会私下吐槽、找机会反映',v:3},
-    {t:'心里不服，还是照做',v:2},
-    {t:'照做就好，多一事不如少一事',v:1}]},
-  {q:'你更认同下面哪句话？',dim:'I',opts:[
+  {q:'一条规定明显不合理，可所有人都默默照着做，没人吭声。你会——',dim:'I',opts:[
+    {t:'当面提出来，问一句：这条规定到底凭什么？我不能装作没看见。',v:4},
+    {t:'暂时按规定做，但会找机会私下反映，或者在心里记着这笔账。',v:3},
+    {t:'心里不服，嘴上不说，还是照做。',v:2},
+    {t:'照做就好。多一事不如少一事，我何必当那个出头的人。',v:1}]},
+
+  {q:'下面哪句话，更像是你心里真正认同的？',dim:'I',opts:[
     {t:'"向来如此，便对吗？"',v:4},
-    {t:'"规则是死的，人是活的。"',v:3},
-    {t:'"没有规矩，不成方圆。"',v:2},
-    {t:'"听话照做，最省事。"',v:1}]},
-  {q:'当你和权威（长辈、领导、专家）意见不同时，你通常？',dim:'I',opts:[
-    {t:'该顶就顶，我不觉得权威就一定对',v:4},
-    {t:'先说自己的看法，再看对方反应',v:3},
-    {t:'嘴上不说，心里保留意见',v:2},
-    {t:'顺着来，没必要起冲突',v:1}]},
-  {q:'有人用"大家都这样"来劝你接受一件你不认同的事，你会？',dim:'I',opts:[
-    {t:'反问：大家都这样，所以就是对的吗？',v:4},
-    {t:'不吭声，但绝不会真的认同',v:3},
-    {t:'被说得有点动摇',v:2},
-    {t:'那就随大流吧',v:1}]},
+    {t:'"规则是死的，人是活的，总有转圜的余地。"',v:3},
+    {t:'"没有规矩不成方圆，有些事就是要照着来。"',v:2},
+    {t:'"听话照做最省心，何必跟自己过不去。"',v:1}]},
+
+  {q:'当你和长辈、领导或某个"权威"意见不同时，你通常——',dim:'I',opts:[
+    {t:'该顶就顶，我不觉得权威就一定代表正确，错了就是错了。',v:4},
+    {t:'先把自己的看法摆出来，再看对方怎么接。',v:3},
+    {t:'嘴上不说，心里保留意见，表面还是顺着。',v:2},
+    {t:'顺着来，没必要为了这点分歧起冲突。',v:1}]},
+
+  {q:'有人用"大家都这样"来劝你接受一件你并不认同的事。你会——',dim:'I',opts:[
+    {t:'反问一句：大家都这样，所以它就是对的吗？',v:4},
+    {t:'不吭声，但心里绝不会真的认同。',v:3},
+    {t:'被说得有点动摇，开始怀疑是不是自己太较真。',v:2},
+    {t:'那也就随大流吧，何必当那个例外。',v:1}]},
 
   /* ---------- J 慈悲 4题 ---------- */
-  {q:'一个曾经伤害过你的人，如今落魄了，来求你帮忙。你会？',dim:'J',opts:[
-    {t:'帮，人都有难处，过去的事可以放下',v:4},
-    {t:'会犹豫，但多半还是会帮',v:3},
-    {t:'不帮，但心里也不是滋味',v:2},
-    {t:'帮不了，当初他怎么对我，我记得',v:1}]},
-  {q:'朋友半夜发消息说"我撑不住了"。你会？',dim:'J',opts:[
-    {t:'立刻回电话，陪他聊到天亮也行',v:4},
-    {t:'先回消息稳住他，明天再细聊',v:3},
-    {t:'劝他早点睡，明天会好的',v:2},
-    {t:'太晚了，明天再说吧',v:1}]},
-  {q:'走在路上看到一只受伤的流浪猫，你会？',dim:'J',opts:[
-    {t:'停下来，想办法送它去救治',v:4},
-    {t:'至少买点东西给它，或者找人帮忙',v:3},
-    {t:'心里不忍，但也就走过了',v:2},
-    {t:'跟我没关系，绕开走',v:1}]},
-  {q:'你更容易因为什么而难受？',dim:'J',opts:[
-    {t:'看到别人受苦，哪怕跟我毫无关系',v:4},
-    {t:'身边人受了委屈',v:3},
-    {t:'自己受了委屈',v:2},
-    {t:'很少有什么事能让我难受很久',v:1}]},
+  {q:'一个曾经深深伤害过你的人，如今落魄了，回过头来求你帮忙。你会——',dim:'J',opts:[
+    {t:'帮。人都有走到绝处的时候，过去的事，我放得下。',v:4},
+    {t:'会犹豫很久，但多半最后还是伸了手。',v:3},
+    {t:'不帮，可心里也不是滋味，会惦记好几天。',v:2},
+    {t:'帮不了。当初他是怎么对我的，我一笔一笔都记得。',v:1}]},
+
+  {q:'半夜三点，朋友发来一条消息："我撑不住了。"你会——',dim:'J',opts:[
+    {t:'立刻打电话过去，哪怕陪他聊到天亮，我都要让他知道有人在。',v:4},
+    {t:'先回消息稳住他，说好明天一早细聊。',v:3},
+    {t:'劝他早点睡，说睡一觉明天就好了。',v:2},
+    {t:'看一眼屏幕，想着太晚了，翻个身打算明天再回。',v:1}]},
+
+  {q:'走在路上，看见一只受伤的流浪猫缩在墙角。你会——',dim:'J',opts:[
+    {t:'停下来，想办法把它送去看医生，实在放不下。',v:4},
+    {t:'至少买点吃的给它，或者帮着找找能收留它的人。',v:3},
+    {t:'心里不忍，站了一会儿，还是走开了。',v:2},
+    {t:'跟我没关系，绕开走就是了。',v:1}]},
+
+  {q:'你更容易因为什么而心里发沉？',dim:'J',opts:[
+    {t:'看到素不相识的人在受苦，那种难受会在我心里压很久。',v:4},
+    {t:'身边那个我在乎的人受了委屈，我会跟着难受很久。',v:3},
+    {t:'自己受了委屈，那种憋在心里的闷，能堵上好几天。',v:2},
+    {t:'很少有什事能让我难受太久。',v:1}]},
 
   /* ---------- K 守序 4题 ---------- */
-  {q:'观察这个 3×3 矩阵：每一行的第 3 格，都是前两格「叠加去同存异」的结果——相同的图形抵消消失，不同的图形保留下来。请选出右下角缺失的那一格。',dim:'K',type:'figure',
-   figure:`<svg viewBox="0 0 186 186" width="196" height="196">
-     <rect x="1" y="1" width="184" height="184" fill="none" stroke="#C9BFA8" stroke-width="2"/>
-     <line x1="62" y1="1" x2="62" y2="185" stroke="#C9BFA8"/><line x1="124" y1="1" x2="124" y2="185" stroke="#C9BFA8"/>
-     <line x1="1" y1="62" x2="185" y2="62" stroke="#C9BFA8"/><line x1="1" y1="124" x2="185" y2="124" stroke="#C9BFA8"/>
-     <circle cx="31" cy="31" r="11" fill="none" stroke="#1B2A41" stroke-width="3"/><rect x="20" y="20" width="22" height="22" fill="none" stroke="#1B2A41" stroke-width="3"/>
-     <rect x="82" y="20" width="22" height="22" fill="none" stroke="#1B2A41" stroke-width="3"/>
-     <circle cx="155" cy="31" r="11" fill="#1B2A41"/>
-     <polygon points="31,72 45,98 17,98" fill="none" stroke="#1B2A41" stroke-width="3"/>
-     <circle cx="93" cy="93" r="11" fill="none" stroke="#1B2A41" stroke-width="3"/>
-     <polygon points="155,72 169,98 141,98" fill="#1B2A41"/><circle cx="155" cy="93" r="11" fill="#1B2A41"/>
-     <circle cx="31" cy="155" r="11" fill="none" stroke="#1B2A41" stroke-width="3"/><polygon points="31,136 45,162 17,162" fill="none" stroke="#1B2A41" stroke-width="3"/>
-     <polygon points="93,136 107,162 79,162" fill="none" stroke="#1B2A41" stroke-width="3"/>
-     <text x="155" y="166" font-size="30" font-weight="900" text-anchor="middle" fill="#A8443A">?</text>
-   </svg>`,
-   opts:[
-    {t:'',v:4,svg:`<svg viewBox="0 0 80 60"><circle cx="40" cy="30" r="12" fill="#1B2A41"/></svg>`},
-    {t:'',v:1,svg:`<svg viewBox="0 0 80 60"><polygon points="40,14 54,42 26,42" fill="#1B2A41"/></svg>`},
-    {t:'',v:1,svg:`<svg viewBox="0 0 80 60"><rect x="27" y="17" width="26" height="26" fill="#1B2A41"/></svg>`},
-    {t:'',v:1,svg:`<svg viewBox="0 0 80 60"><circle cx="30" cy="30" r="10" fill="#1B2A41"/><polygon points="54,16 66,40 42,40" fill="#1B2A41"/></svg>`}]},
-  {q:'你的书桌/工位，通常是？',dim:'K',opts:[
-    {t:'东西各有各的位置，用完随手归位',v:4},
-    {t:'有点乱，但我知道每样东西在哪',v:3},
-    {t:'经常找不到东西',v:2},
-    {t:'乱就乱吧，反正不影响',v:1}]},
-  {q:'一件复杂的事交到你手上，你最先做的是？',dim:'K',opts:[
-    {t:'先理清它由哪几步组成，列个顺序',v:4},
-    {t:'先动手做，边做边理',v:3},
-    {t:'先问问别人怎么做的',v:2},
-    {t:'先放一放，等有感觉了再说',v:1}]},
-  {q:'数一数上图里一共有多少个三角形？（包括小三角形和由小三角形拼成的大三角形）',dim:'K',type:'figure',
-   figure:`<svg viewBox="0 0 120 112" width="150" height="140"><polygon points="60,8 8,100 112,100" fill="none" stroke="#1B2A41" stroke-width="3"/><line x1="60" y1="8" x2="34" y2="100" stroke="#1B2A41" stroke-width="2.5"/><line x1="60" y1="8" x2="86" y2="100" stroke="#1B2A41" stroke-width="2.5"/><line x1="21" y1="54" x2="99" y2="54" stroke="#1B2A41" stroke-width="2.5"/></svg>`,
-   opts:[{t:'6 个',v:1},{t:'8 个',v:1},{t:'9 个',v:1},{t:'12 个',v:4}]},
+  {q:'大家合作一件事，各干各的、进度对不上、信息也乱成一团。你心里会——',dim:'K',opts:[
+    {t:'很别扭，非要把分工、节点、谁负责哪块一条条理清楚，心里才踏实。',v:4},
+    {t:'会觉得乱，但能忍，慢慢总能把线头理顺。',v:3},
+    {t:'无所谓，各人做完自己那块，最后拼起来就行。',v:2},
+    {t:'说实话，我常常就是那个拖慢节奏的人。',v:1}]},
+
+  {q:'你的书桌、或者电脑桌面，在别人看来通常是——',dim:'K',opts:[
+    {t:'东西各有各的位置，用完随手归位，闭着眼睛也摸得到要的东西。',v:4},
+    {t:'看着有点乱，但每样东西在哪儿我心里都有数。',v:3},
+    {t:'经常翻半天找不到东西，索性重新买一个。',v:2},
+    {t:'乱就乱吧，反正也不影响我做事。',v:1}]},
+
+  {q:'一件又大又复杂的事交到你手上，你最先做的是——',dim:'K',opts:[
+    {t:'先把它拆开：由哪几步组成、先后顺序是什么、哪一步最可能出问题。',v:4},
+    {t:'先动手做起来，边做边理，做着做着就顺了。',v:3},
+    {t:'先问问别人平时是怎么做的，照着来。',v:2},
+    {t:'先搁一搁，等哪天有感觉了再开始。',v:1}]},
+
+  {q:'下面哪句话，更接近你对这个世界的理解？',dim:'K',opts:[
+    {t:'"凡事都有因果，弄不明白我就睡不着觉。"',v:4},
+    {t:'"事情大多有规律可循，但也不必事事都较真。"',v:3},
+    {t:'"想那么多干嘛，先做了再说。"',v:2},
+    {t:'"世事本就无常，说不清道不明才是常态。"',v:1}]},
 
   /* ---------- L 游荡 4题 ---------- */
-  {q:'如果条件允许，你更想过哪一种生活？',dim:'L',opts:[
-    {t:'到处走走看看，不定居，走到哪算哪',v:4},
-    {t:'有一份稳定的工作，也能常出去旅行',v:3},
-    {t:'在一个地方安稳扎根，偶尔出去一次',v:2},
-    {t:'最好一辈子别动，安稳最重要',v:1}]},
-  {q:'你搬到一座陌生城市，第一件事通常是什么？',dim:'L',opts:[
-    {t:'随便走走，把周围摸熟，越陌生越兴奋',v:4},
-    {t:'先安顿好，再慢慢认识这个地方',v:3},
-    {t:'赶紧联系熟人，有点慌',v:2},
-    {t:'很不适应，怀念原来的地方',v:1}]},
-  {q:'对于"在一个地方、一份工作待很久"，你的感觉是？',dim:'L',opts:[
-    {t:'会有点窒息，总想着换个地方',v:4},
-    {t:'可以待，但心里会痒',v:3},
-    {t:'挺好的，稳定踏实',v:2},
-    {t:'这就是我想要的状态',v:1}]},
-  {q:'一次说走就走的旅行，对你来说？',dim:'L',opts:[
-    {t:'太爽了，我最爱这种不确定',v:4},
-    {t:'想过，但得先简单规划一下',v:3},
-    {t:'不敢，没计划会没安全感',v:2},
-    {t:'完全接受不了，一定得安排好',v:1}]}
+  {q:'如果条件允许，你更想把人生活成哪一种？',dim:'L',opts:[
+    {t:'一路走一路看，不定居、不设终点，走到哪儿算哪儿。',v:4},
+    {t:'有一份安稳的营生，也能常常背上包出去走走。',v:3},
+    {t:'在一个地方扎下根，偶尔出去透透气就够了。',v:2},
+    {t:'最好一辈子都别挪窝，安稳比什么都强。',v:1}]},
+
+  {q:'你搬进一座完全陌生的城市，落地后的第一件事通常是——',dim:'L',opts:[
+    {t:'放下行李就往外走，把周围的街巷摸熟；越陌生，我越觉得兴奋。',v:4},
+    {t:'先把住处安顿妥帖，再慢慢去认识这个地方。',v:3},
+    {t:'赶紧联系这边的熟人，人生地不熟，心里有点发慌。',v:2},
+    {t:'很不适应，晚上躺在床上，开始想念原来的地方。',v:1}]},
+
+  {q:'对于"在一个地方、做同一份工作待很久"这件事，你的感觉是——',dim:'L',opts:[
+    {t:'光是想一想就有点喘不过气，总觉得别处还有更值得去的地方。',v:4},
+    {t:'可以待，但待久了心里会发痒，总想换个环境。',v:3},
+    {t:'挺好的，稳定踏实，我不喜欢折腾。',v:2},
+    {t:'这就是我最想要的状态，最好一辈子不变。',v:1}]},
+
+  {q:'一次说走就走、什么都没准备的旅行，对你来说——',dim:'L',opts:[
+    {t:'太爽了。我最爱这种前路未知的感觉，惊喜都藏在计划之外。',v:4},
+    {t:'想过，但临出门还是会简单规划一下，心里有点底。',v:3},
+    {t:'不太敢，没有计划我会很没安全感。',v:2},
+    {t:'完全接受不了，行程必须提前安排得明明白白。',v:1}]}
 ];
 
 /* ===== 03-render.js ===== */
@@ -1327,7 +1372,28 @@ function renderLitResult(ctx){
       </div>
     </section>`;
 
-  /* — 模块13：重新测试 — */
+  /* — 模块13：深度指南入口 — */
+  const guideHTML=`
+    <section class="sec">
+      <div class="sec-kicker">DEEP GUIDE · 延伸阅读</div>
+      <h2>你只看到了 20% 的自己</h2>
+      <a class="guide-entry" href="书灵指南.html" target="_blank" rel="noopener">
+        <div class="ge-glow"></div>
+        <div class="ge-top">
+          <span class="ge-icon">❖</span>
+          <span class="ge-badge">12 型 · 6 大维度 · 全文原创</span>
+        </div>
+        <div class="ge-title">12 型文学原型<br>灵魂暗面 · 现世生存指南</div>
+        <p class="ge-desc">测试告诉你"你像谁"。这份指南告诉你：你不敢承认的暗面、宿命般的天敌与同频者、你的天赋该往哪儿使、钱会从哪儿漏走，以及三条让你活得更顺的现世法则。</p>
+        <div class="ge-mini">
+          <span>▍灵魂暗面</span><span>▍宿命羁绊</span><span>▍降维打击</span><span>▍避坑锦囊</span>
+        </div>
+        <div class="ge-cta">查看完整指南 <span>→</span></div>
+      </a>
+      <p class="ge-note">你这一型的完整篇章在指南里 · 找「${proto.name}」那一章</p>
+    </section>`;
+
+  /* — 模块14：重新测试 — */
   const restartHTML=`
     <div class="result-restart">
       <button id="btnRestart">再测一次</button>
@@ -1363,6 +1429,7 @@ function renderLitResult(ctx){
       ${grow}
       ${gallery}
       ${share}
+      ${guideHTML}
       ${noticeHTML}
       ${restartHTML}
     </div>`;
@@ -1504,30 +1571,18 @@ function renderQuestion(){
   const d=DIMS.find(z=>z.k===q.dim);
   if($('#qNum'))$('#qNum').textContent=String(cur+1).padStart(2,'0');
   if($('#qTotal'))$('#qTotal').textContent=QUESTIONS.length;
-  // 维度标签（若为客观题则显示"能力挑战"）
+  // 维度标签
   const tag=$('#qTag');
   if(tag){
-    if(q.type==='figure'||q.type==='logic'){
-      tag.textContent='能力挑战 · CHALLENGE';
-      tag.style.background='var(--ink)';tag.style.color='var(--paper)';
-    }else{
-      tag.textContent=`${d.icon} ${d.n} · ${d.en}`;
-      tag.style.background=d.color+'26';tag.style.color=d.color;
-    }
+    tag.textContent=`${d.icon} ${d.n} · ${d.en}`;
+    tag.style.background=d.color+'26';tag.style.color=d.color;
   }
   // 题干
   const qt=$('#qText');
   if(qt){qt.innerHTML=q.q.replace(/\n/g,'<br>');}
   // 提示
   const hint=$('#qHint');
-  if(hint){
-    hint.textContent = (q.type==='figure'||q.type==='logic')
-      ? '这是一道能力题，有正确答案：请认真作答'
-      : '凭第一直觉选，没有标准答案';
-  }
-  // 题干图形区
-  const figBox=$('#qFigure');
-  if(figBox){ figBox.innerHTML = q.figure ? q.figure : ''; figBox.style.display = q.figure?'flex':'none'; }
+  if(hint){ hint.textContent='凭第一直觉选，没有标准答案'; }
   // 选项
   const box=$('#qOpts');
   if(box){
@@ -1558,27 +1613,11 @@ function selectOption(i){
     b.querySelector('.opt-ck').textContent=j===i?'✓':'';
   });
   updateProgress();
-  // 客观题给出即时反馈
-  if(q.type==='figure'||q.type==='logic'){
-    const correct=q.opts.findIndex(o=>o.v===4);
-    const isRight=(i===correct);
-    flashFeedback(isRight);
-  }
   if(advanceTimer)clearTimeout(advanceTimer);
   advanceTimer=setTimeout(()=>{
     if(cur<QUESTIONS.length-1){cur++;renderQuestion();}
     else{finish();}
-  }, q.type==='figure'||q.type==='logic' ? 900 : 420);
-}
-
-function flashFeedback(isRight){
-  const box=$('#qOpts');
-  if(!box)return;
-  const tip=document.createElement('div');
-  tip.className='q-feedback '+(isRight?'ok':'no');
-  tip.textContent=isRight?'答对了 ✦':'这个答案不太对，不过没关系，继续——';
-  box.after(tip);
-  setTimeout(()=>tip.remove(),1400);
+  }, 420);
 }
 
 function goPrev(){
@@ -1621,7 +1660,7 @@ function drawShareCard(ctx){
   g.fillText(proto.icon, W/2, 214);
 
   // 人物名
-  g.fillStyle=paper;g.font='900 76px "Songti SC",serif';
+  g.fillStyle=paper;g.font='900 76px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif';
   g.fillText(proto.name, W/2, 318);
 
   // 英文
@@ -1637,17 +1676,17 @@ function drawShareCard(ctx){
   g.beginPath();g.moveTo(120,434);g.lineTo(W-120,434);g.stroke();
 
   // 引文（自动折行，最多两行）
-  g.fillStyle='rgba(246,241,231,.9)';g.font='italic 600 25px "Songti SC",serif';
+  g.fillStyle='rgba(246,241,231,.9)';g.font='italic 600 25px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif';
   g.textAlign='center';
   const voiceText='「'+proto.voice+'」';
   // 超长引文先压缩字号，尽量两行内收
   let fsize=25;
   while(fsize>18){
-    g.font=`italic 600 ${fsize}px "Songti SC",serif`;
+    g.font=`italic 600 ${fsize}px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif`;
     if(measureLines(g,voiceText,W-170).length<=2) break;
     fsize-=1;
   }
-  g.font=`italic 600 ${fsize}px "Songti SC",serif`;
+  g.font=`italic 600 ${fsize}px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif`;
   wrapText(g,voiceText, W/2, 480, W-170, 38);
 
   // 三大特质
