@@ -157,6 +157,7 @@ button:disabled{cursor:not-allowed}
 /* ============ 结果页 ============ */
 #p2{padding:26px 0 60px}
 .result-wrap{max-width:520px;margin:0 auto;padding:0 22px}
+.result-inner{display:block}
 /* 桌面端放宽内容区，减少两侧大片留白 */
 @media(min-width:760px){
   .result-wrap{max-width:720px;padding:0 28px}
@@ -192,25 +193,33 @@ button:disabled{cursor:not-allowed}
 }
 .tk-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;position:relative;z-index:1}
 .tk-tags span{font-size:11.5px;font-weight:700;color:rgba(246,241,231,.9);background:rgba(168,68,58,.24);padding:5px 12px;border-radius:100px}
-/* 引用声明：明确 voice 为二次创作，非原著原文 */
-.quote-note{font-size:10.5px;font-weight:700;letter-spacing:.02em;
-  color:rgba(246,241,231,.42);margin-top:7px;position:relative;z-index:1;padding-left:14px}
-/* 人物画像：手机端从品牌行下方开始，右侧人物衬底，四边柔和融入 */
-.tk-portrait{
-  position:absolute;right:-26px;top:52px;width:168px;height:238px;
-  opacity:.66;pointer-events:none;z-index:0;
-  border-radius:88px 14px 14px 88px;
-  overflow:hidden;
-  -webkit-mask-image:linear-gradient(200deg,#000 54%,transparent 96%);
-  mask-image:linear-gradient(200deg,#000 54%,transparent 96%);
+/* 文字压在画像上时的可读性保障：用径向柔光做底衬，不留直边 */
+.tk-quote{
+  padding:10px 16px 10px 14px;margin-left:-6px;
+  background:radial-gradient(ellipse 120% 130% at 0% 50%,rgba(18,28,46,.94) 0%,rgba(18,28,46,.80) 46%,rgba(18,28,46,.34) 82%,rgba(18,28,46,0) 100%);
+  border-radius:12px;
 }
-/* 顶部再叠一层柔化，避免图片上边缘出现硬切线 */
+.tk-book{text-shadow:0 1px 9px rgba(20,31,51,.98),0 0 4px rgba(20,31,51,.92),0 0 1px rgba(20,31,51,1)}
+/* 标签：自身加暗色玻璃底，压在任何浅色背景上都读得清 */
+.tk-tags{position:relative}
+.tk-tags span{background:rgba(28,22,20,.55);border:1px solid rgba(246,241,231,.14);
+  backdrop-filter:blur(3px);text-shadow:0 1px 4px rgba(0,0,0,.75)}
+/* 人物画像：手机端占据卡片右侧主体，人物要看清，不能只当背景 */
+.tk-portrait{
+  position:absolute;right:-18px;top:44px;width:250px;height:346px;
+  opacity:.92;pointer-events:none;z-index:0;
+  border-radius:120px 14px 14px 120px;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(198deg,#000 68%,transparent 100%);
+  mask-image:linear-gradient(198deg,#000 68%,transparent 100%);
+}
+/* 顶部只压很薄一层，护住品牌行，别把整张脸压暗 */
 .tk-portrait::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(23,34,52,.94) 0%,rgba(23,34,52,.62) 14%,rgba(23,34,52,.16) 32%,rgba(23,34,52,0) 48%);
+  background:linear-gradient(180deg,rgba(23,34,52,.88) 0%,rgba(23,34,52,.42) 8%,rgba(23,34,52,0) 22%);
 }
 .portrait-svg,.portrait-img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 18%}
-.portrait-img{filter:brightness(1.18) contrast(1.02) saturate(.95)}
+.portrait-img{filter:brightness(1.24) contrast(1.03) saturate(.98)}
 .tk-reso{
   display:flex;align-items:baseline;gap:9px;margin-top:20px;padding-top:16px;
   border-top:1px solid rgba(246,241,231,.14);position:relative;z-index:1;
@@ -1823,9 +1832,6 @@ function renderLitResult(ctx){
   const scores=DIMS.map(d=>scoreList.find(s=>s.di===d.k).score);
   const lvOf=v=>LEVELS.find(l=>v>=l.min);
 
-  /* 二次创作声明：voice 为基于原著人物的原创改写，非原文引用 */
-  const QUOTE_NOTE='基于原著的二次创作，非原文引用';
-
   /* — 模块1：主角卡 — */
   const ticket=`
     <div class="ticket">
@@ -1838,7 +1844,6 @@ function renderLitResult(ctx){
       <div class="tk-en">${proto.en}</div>
       <div class="tk-book">${proto.book} · ${proto.author}</div>
       <div class="tk-quote">「${proto.voice}」</div>
-      <div class="quote-note">${QUOTE_NOTE}</div>
       <div class="tk-tags">${proto.tags.map(t=>`<span>${t}</span>`).join('')}</div>
       <div class="tk-reso">
         <div class="reso-num">${resonance}<span>%</span></div>
@@ -1848,17 +1853,8 @@ function renderLitResult(ctx){
     </div>`;
 
   /* — 模块2：结论 — */
-  const verdict=`<div class="verdict">${summary}</div>
-    <details class="method-box">
-      <summary>计分方法与它的边界</summary>
-      <div class="mb-body">
-        <p><b>① 每维怎么打分</b>：每题只归属一个维度，四个选项按契合度记 4/3/2/1 分。某维得分 = 该维所有题的平均，再收缩到与其他维同方差。</p>
-        <p><b>② 最终分怎么算</b>：<code>score = 48 + 50 × (0.45 × 绝对比率 + 0.55 × 相对位置)</code>。这里的「相对位置」是该维在你自己 24 个维度里的排名位置——<b>它是一个相对画像分，不是绝对人格分</b>。所以高分只说明这一维在你身上比别的维更突出，不能拿去和别人比高低。</p>
-        <p><b>③ 「画像辨识度」是什么</b>：主维领先第二梯队越多、越靠近顶端、24 维分布越集中，数值越高。它描述的是<b>结果轮廓清不清晰</b>，不是你和人物的相似度，也不是人格优劣。</p>
-        <p><b>④ 同分怎么裁决</b>：题库每题只有 4 档，维度得分常会精确相等。此时依次比较：未取整分 → 该维内部拉锯度 → 全卷指纹。<b>同一份答卷永远得到同一结果</b>，也不会固定偏袒某个字母序靠前的维度。</p>
-        <p><b>⑤ 可靠性边界</b>：全卷 ${QUESTIONS.length} 道题覆盖 24 个维度，其中 12 个维度各 2 题、12 个维度各 1 题。单题维度的波动天然更大，我们已做方差配平，但<b>24 维仍是文学气质标签，不是临床人格维度</b>，它只能给出方向性判断，不适合当作心理诊断或人事决策依据。</p>
-      </div>
-    </details>`;
+  const verdict=`<div class="verdict">${summary}</div>`;
+
 
   /* — 模块2.5：五维底色 — */
   const macros=computeMacros(scoreList);
@@ -2129,8 +2125,21 @@ function renderLitResult(ctx){
       </div>
     </section>`;
 
+  /* — 模块末：计分方法与它的边界（放在整页最下面，不打断阅读） — */
+  const methodHTML=`
+    <details class="method-box">
+      <summary>计分方法与它的边界</summary>
+      <div class="mb-body">
+        <p><b>① 每维怎么打分</b>：每题只归属一个维度，四个选项按契合度记 4/3/2/1 分。某维得分 = 该维所有题的平均，再收缩到与其他维同方差。</p>
+        <p><b>② 最终分怎么算</b>：<code>score = 48 + 50 × (0.45 × 绝对比率 + 0.55 × 相对位置)</code>。这里的「相对位置」是该维在你自己 24 个维度里的排名位置——<b>它是一个相对画像分，不是绝对人格分</b>。所以高分只说明这一维在你身上比别的维更突出，不能拿去和别人比高低。</p>
+        <p><b>③ 「画像辨识度」是什么</b>：主维领先第二梯队越多、越靠近顶端、24 维分布越集中，数值越高。它描述的是<b>结果轮廓清不清晰</b>，不是你和人物的相似度，也不是人格优劣。</p>
+        <p><b>④ 同分怎么裁决</b>：题库每题只有 4 档，维度得分常会精确相等。此时依次比较：未取整分 → 该维内部拉锯度 → 全卷指纹。<b>同一份答卷永远得到同一结果</b>，也不会固定偏袒某个字母序靠前的维度。</p>
+        <p><b>⑤ 可靠性边界</b>：全卷 ${QUESTIONS.length} 道题覆盖 24 个维度，其中 12 个维度各 2 题、12 个维度各 1 题。单题维度的波动天然更大，我们已做方差配平，但<b>24 维仍是文学气质标签，不是临床人格维度</b>，它只能给出方向性判断，不适合当作心理诊断或人事决策依据。</p>
+      </div>
+    </details>`;
+
   return `
-    <div class="result-wrap">
+    <div class="result-inner">
       ${ticket}
       ${verdict}
       ${radar}
@@ -2148,6 +2157,7 @@ function renderLitResult(ctx){
       ${guideHTML}
       ${noticeHTML}
       ${restartHTML}
+      ${methodHTML}
     </div>`;
 }
 
@@ -2573,9 +2583,6 @@ function drawShareCard(ctx){
   }
   g.font=`italic 600 ${fsize}px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif`;
   wrapText(g,voiceText, W/2, 540, W-170, 36);
-  // 二次创作声明：避免被当成原著原文引用
-  g.fillStyle='rgba(246,241,231,.34)';g.font='700 17px sans-serif';
-  g.fillText('* 人物独白基于原著的二次创作，非原文引用', W/2, 592);
 
   // 三大特质
   g.font='700 24px sans-serif';
@@ -2746,7 +2753,7 @@ function bindResultEvents(ctx){
   };
   const copy=$('#btnCopy');
   if(copy)copy.onclick=()=>{
-    const text=`我在「书灵」测出自己是${ctx.proto.name}（${ctx.mainDim.n} × ${ctx.subDim.n}），画像辨识度 ${ctx.resonance}%。${ctx.proto.voice}\n——人物独白基于原著的二次创作，非原文引用。`;
+    const text=`我在「书灵」测出自己是${ctx.proto.name}（${ctx.mainDim.n} × ${ctx.subDim.n}），画像辨识度 ${ctx.resonance}%。${ctx.proto.voice}`;
     const done=()=>{copy.textContent='已复制 ✓';setTimeout(()=>{copy.textContent='复制我的结论';},1800);};
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
