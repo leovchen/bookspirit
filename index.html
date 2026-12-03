@@ -183,7 +183,7 @@ button:disabled{cursor:not-allowed}
 .tk-brand{color:rgba(246,241,231,.9)}
 .tk-no{font-family:monospace;font-size:10px;letter-spacing:.08em;color:rgba(246,241,231,.78);text-shadow:0 1px 6px rgba(20,31,51,.95),0 0 2px rgba(20,31,51,.9)}
 .tk-icon{font-size:52px;line-height:1;margin:16px 0 8px;position:relative;z-index:1}
-.tk-name{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:clamp(27px,7.6vw,46px);font-weight:900;line-height:1.15;letter-spacing:.02em;position:relative;z-index:1;max-width:72%;white-space:nowrap}
+.tk-name{font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;font-size:clamp(27px,7.6vw,46px);font-weight:900;line-height:1.15;letter-spacing:.02em;position:relative;z-index:1;max-width:72%;white-space:nowrap;margin-top:26px}
 .tk-en{font-size:12px;font-weight:800;letter-spacing:.18em;color:rgba(246,241,231,.62);margin-top:6px;position:relative;z-index:2;text-shadow:0 1px 5px rgba(20,31,51,.9)}
 .tk-book{font-size:13.5px;color:#D9BBA6;margin-top:12px;font-weight:700;position:relative;z-index:1}
 .tk-quote{
@@ -1839,7 +1839,6 @@ function renderLitResult(ctx){
         <span class="tk-brand">✦ 书灵 · BOOK SPIRIT</span>
         <span class="tk-no">NO.${proto.en.replace('THE ','')}</span>
       </div>
-      <div class="tk-icon">${proto.icon}</div>
       <div class="tk-name">${proto.name}</div>
       <div class="tk-en">${proto.en}</div>
       <div class="tk-book">${proto.book} · ${proto.author}</div>
@@ -2544,15 +2543,6 @@ function drawShareCard(ctx){
   g.fillText('NO.'+proto.en.replace('THE ',''), W-58, 88);g.textAlign='left';
 
   // 原型图标：缩小后移到肖像区左下角，避开人物头部
-  const ix=118, iy=262;
-  const ig=g.createRadialGradient(ix,iy,4,ix,iy,70);
-  ig.addColorStop(0,'rgba(23,34,52,.86)');
-  ig.addColorStop(.62,'rgba(23,34,52,.58)');
-  ig.addColorStop(1,'rgba(23,34,52,0)');
-  g.fillStyle=ig; g.beginPath(); g.arc(ix,iy,70,0,7); g.fill();
-  g.font='58px sans-serif';g.textAlign='center';
-  g.fillText(proto.icon, ix, iy+20);
-
   // 人物名（整体下移，确保头部区域干净）
   g.textAlign='center';
   g.fillStyle=paper;g.font='900 76px "Microsoft YaHei","微软雅黑","PingFang SC",sans-serif';
